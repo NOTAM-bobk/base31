@@ -1014,25 +1014,41 @@ const handleUrlRequest = async (request: Request, env: Env, context: WorkerConte
 // GET /submissions — every URL a visitor has sent in, oldest queue entries
 // included. There is no review state any more, so the whole `request:url:`
 // prefix is the published directory of submissions.
+//
+// A failed namespace read used to answer 503, which leaves the page with only
+// the entries committed to `config/submissions.json` and reads as if everything
+// else had never been submitted. The last good answer this isolate produced is
+// kept and served instead — marked stale, and never cached downstream — so a
+// KV outage does not blank the list.
+type SubmissionRow = { id: string; name: string; url: string; tags: string[]; createdAt: number };
+
+let lastSubmissions: SubmissionRow[] | null = null;
+
 const handleSubmissions = async (env: Env): Promise<Response> => {
   try {
-    const submissions = await listPrefixRecords<UrlRequest>(env, REQUEST_PREFIX);
+    const submissions: SubmissionRow[] = (await listPrefixRecords<UrlRequest>(env, REQUEST_PREFIX))
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .map((submission) => ({
+        id: submission.id,
+        name: submission.title,
+        url: submission.url,
+        tags: Array.isArray(submission.tags) ? submission.tags : [],
+        createdAt: submission.createdAt,
+      }));
+    lastSubmissions = submissions;
     return json(
-      {
-        submissions: submissions
-          .sort((a, b) => b.createdAt - a.createdAt)
-          .map((submission) => ({
-            id: submission.id,
-            name: submission.title,
-            url: submission.url,
-            tags: Array.isArray(submission.tags) ? submission.tags : [],
-            createdAt: submission.createdAt,
-          })),
-      },
+      { submissions },
       200,
       { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" }
     );
   } catch {
+    if (lastSubmissions) {
+      return json(
+        { submissions: lastSubmissions },
+        200,
+        { "Cache-Control": "no-store", "X-Submissions-Stale": "1" },
+      );
+    }
     return json({ error: "Submissions temporarily unavailable" }, 503);
   }
 };

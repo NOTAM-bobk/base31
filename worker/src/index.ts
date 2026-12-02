@@ -69,6 +69,7 @@ type UrlRequest = {
   url: string;
   title: string;
   note: string;
+  tags?: string[];
   email?: string;
   createdAt: number;
 };
@@ -795,6 +796,94 @@ const mirrorSiteToRepo = async (env: Env, site: PublishedSite, bodies: { key: st
   }
 };
 
+// Every accepted URL submission is appended to this committed list, so a push
+// rebuilds the site with the new entry in it. The Worker still publishes the
+// submission to KV first, which is what makes it visible before that build.
+const SUBMISSIONS_FILE = "config/submissions.json";
+
+type RepoSubmission = { name: string; url: string; tags: string[]; addedAt?: string };
+
+const normalizeSubmissionUrl = (value: string): string => {
+  try {
+    const parsed = new URL(value);
+    parsed.hash = "";
+    return parsed.href.replace(/\/$/, "");
+  } catch {
+    return value.trim();
+  }
+};
+
+const encodeUtf8Base64 = (value: string): string => {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+};
+
+/**
+ * Appends one submission to `config/submissions.json` through the GitHub
+ * Contents API, which lands as a commit on the deploy branch and therefore
+ * redeploys the site. The whole file is read and rewritten, so it stays a JSON
+ * array; a link already in the list is left alone rather than duplicated.
+ *
+ * This is best-effort: the submission is already live in KV, so a missing
+ * token or a refused write must not fail the visitor's request.
+ */
+const commitSubmissionToRepo = async (env: Env, submission: UrlRequest) => {
+  if (!env.GITHUB_TOKEN) return;
+  const branch = env.GITHUB_BRANCH || DEFAULT_GITHUB_BRANCH;
+  const endpoint = `https://api.github.com/repos/${env.GITHUB_REPO || DEFAULT_GITHUB_REPO}/contents/${SUBMISSIONS_FILE}`;
+  const headers = {
+    Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "base31-directory-worker",
+    "Content-Type": "application/json",
+  };
+  try {
+    let list: RepoSubmission[] = [];
+    let sha: string | undefined;
+    const existing = await fetch(`${endpoint}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (existing.ok) {
+      const body = (await existing.json()) as { content?: string; sha?: string };
+      sha = body.sha;
+      if (typeof body.content === "string") {
+        const decoded = new TextDecoder().decode(decodeBase64(body.content.replace(/\s/g, "")));
+        const parsed = JSON.parse(decoded) as unknown;
+        if (Array.isArray(parsed)) {
+          list = parsed.filter((entry): entry is RepoSubmission =>
+            !!entry && typeof entry === "object" && typeof (entry as RepoSubmission).url === "string");
+        }
+      }
+    }
+
+    const normalized = normalizeSubmissionUrl(submission.url);
+    if (list.some((entry) => normalizeSubmissionUrl(entry.url) === normalized)) return;
+
+    list.push({
+      name: submission.title,
+      url: submission.url,
+      tags: submission.tags ?? [],
+      addedAt: new Date().toISOString().slice(0, 10),
+    });
+
+    const response = await fetch(endpoint, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `Add submitted URL: ${submission.title}`,
+        content: encodeUtf8Base64(`${JSON.stringify(list, null, 2)}\n`),
+        branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    // A refused write leaves the KV copy live; nothing else depends on it.
+    void response;
+  } catch {
+    // Best-effort, like the community-site mirror above.
+  }
+};
+
 // POST /submit — validates and stores a community-published site.
 const handleSubmit = async (request: Request, env: Env, origin: string, context: WorkerContext): Promise<Response> => {
   const retryAfter = await takeSubmitSlot(request, env);
@@ -883,7 +972,7 @@ const handleSubmit = async (request: Request, env: Env, origin: string, context:
   }
 };
 
-const handleUrlRequest = async (request: Request, env: Env): Promise<Response> => {
+const handleUrlRequest = async (request: Request, env: Env, context: WorkerContext): Promise<Response> => {
   const retryAfter = await takeSubmitSlot(request, env);
   if (retryAfter !== null) {
     return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
@@ -898,15 +987,48 @@ const handleUrlRequest = async (request: Request, env: Env): Promise<Response> =
   const title = typeof payload.title === "string" ? payload.title.trim().slice(0, 100) : "";
   if (!title) return json({ error: "Tell us the site's name." }, 400);
   const note = typeof payload.note === "string" ? payload.note.trim().slice(0, 500) : "";
+  const tags = Array.isArray(payload.tags)
+    ? payload.tags
+        .filter((tag): tag is string => typeof tag === "string")
+        .map((tag) => slugify(tag))
+        .filter(Boolean)
+        .slice(0, 6)
+    : [];
   const email = payload.email == null || payload.email === "" ? undefined : payload.email;
   if (email !== undefined && !validEmail(email)) return json({ error: "Enter a valid email address." }, 400);
   const id = `${Date.now().toString(36)}-${randomToken().slice(0, 12)}`;
-  const record: UrlRequest = { id, url, title, note, ...(email ? { email } : {}), createdAt: Date.now() };
+  const record: UrlRequest = { id, url, title, note, tags, ...(email ? { email } : {}), createdAt: Date.now() };
   try {
+    // No review step: the submission is live in the directory the moment it is
+    // stored, and the committed copy (`config/submissions.json`) redeploys the
+    // site so it survives the KV list's eventual consistency.
     await env.VIEW_COUNTER.put(requestKey(id), JSON.stringify(record));
-    return json({ success: true }, 201);
+    context.waitUntil(commitSubmissionToRepo(env, record));
+    return json({ success: true, submission: { name: title, url, tags } }, 201);
   } catch {
-    return json({ error: "Could not save that request right now." }, 503);
+    return json({ error: "Could not publish that URL right now." }, 503);
+  }
+};
+
+// GET /submissions — every URL a visitor has sent in, oldest queue entries
+// included. There is no review state any more, so the whole `request:url:`
+// prefix is the published directory of submissions.
+const handleSubmissions = async (env: Env): Promise<Response> => {
+  try {
+    const submissions = await listPrefixRecords<UrlRequest>(env, REQUEST_PREFIX);
+    return json({
+      submissions: submissions
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .map((submission) => ({
+          id: submission.id,
+          name: submission.title,
+          url: submission.url,
+          tags: Array.isArray(submission.tags) ? submission.tags : [],
+          createdAt: submission.createdAt,
+        })),
+    });
+  } catch {
+    return json({ error: "Submissions temporarily unavailable" }, 503);
   }
 };
 
@@ -1280,6 +1402,12 @@ export default {
       }
     }
 
+    // GET /submissions → every submitted URL, published without review.
+    if (url.pathname === "/submissions") {
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+      return handleSubmissions(env);
+    }
+
     // GET /sites → the community-published sites, newest first.
     // Note: Cloudflare KV list is eventually consistent, so a site published
     // seconds ago may not appear here yet. The directory inserts the returned
@@ -1414,7 +1542,7 @@ export default {
 
     if (url.pathname === "/request-url") {
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
-      return handleUrlRequest(request, env);
+      return handleUrlRequest(request, env, context);
     }
 
     if (url.pathname === "/report") {

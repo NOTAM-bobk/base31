@@ -16,16 +16,21 @@ export default function UrlRequest() {
     const form = event.currentTarget;
     const values = new FormData(form);
     try {
+      const tags = String(values.get("request-tags") || "")
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+        .slice(0, 6);
       const response = await fetch(`${counterUrl}/request-url`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: values.get("request-url"), title: values.get("request-title"), note: values.get("request-note"), email: values.get("request-email") }),
+        body: JSON.stringify({ url: values.get("request-url"), title: values.get("request-title"), tags, note: values.get("request-note"), email: values.get("request-email") }),
         signal: AbortSignal.timeout(12000),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || "Could not send that suggestion right now.");
-      form.reset(); setStatus("Thanks — your suggestion is in the queue.");
+      if (!response.ok) throw new Error(result?.error || "Could not submit that URL right now.");
+      form.reset(); setStatus("Thanks — your link is live in the directory.");
     } catch (error) {
-      setFailed(true); setStatus(error instanceof Error ? error.message : "Could not send that suggestion right now.");
+      setFailed(true); setStatus(error instanceof Error ? error.message : "Could not submit that URL right now.");
     } finally { setBusy(false); }
   };
 
@@ -41,8 +46,9 @@ export default function UrlRequest() {
         <div><label htmlFor="request-email">Your email <span>(optional)</span></label><input id="request-email" name="request-email" type="email" maxLength={254} autoComplete="email" placeholder="For a reply" /></div>
       </div>
       <label htmlFor="request-note">What makes it worth a visit?</label><textarea id="request-note" name="request-note" maxLength={500} rows={2} placeholder="Tell us what you love about it…" />
-      <button className="url-submit-button" type="submit" disabled={busy}>{busy ? "Sending…" : "Send a discovery ↗"}</button>
-      <p className="url-submission-privacy">Suggestions go to the private moderation inbox. <a href="/privacy">Privacy</a></p>
+      <label htmlFor="request-tags">Tags <span>(optional, comma separated)</span></label><input id="request-tags" name="request-tags" maxLength={120} placeholder="utility, design" />
+      <button className="url-submit-button" type="submit" disabled={busy}>{busy ? "Publishing…" : "Submit a URL ↗"}</button>
+      <p className="url-submission-privacy">Submitted links are added to the directory immediately. <a href="/privacy">Privacy</a></p>
       {status && <p className={failed ? "discussion-error" : "discussion-notice"} role={failed ? "alert" : "status"}>{status}</p>}
     </form>
   </section>;

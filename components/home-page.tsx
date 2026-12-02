@@ -37,13 +37,10 @@ import Freshness from "@/components/freshness";
 import { allCoolAis, searchCoolAis, detailPath, directoryEntries, tagTone } from "@/lib/directory";
 // Aliased because the component below builds its own `allTags` for the filter
 // chips — that one counts the featured sites alone and carries no slug.
-import { allTags as directoryTags, tagCount } from "@/lib/tags";
+import { tagCount } from "@/lib/tags";
 import { recentlyAdded } from "@/lib/recently-added";
 import { matchesQuery } from "@/lib/search";
-import EditorsPicks from "@/components/editors-picks";
-import TopTen from "@/components/top-ten";
-import WebsiteOfTheWeek from "@/components/website-of-the-week";
-import SiteWeb from "@/components/site-web";
+import SubmissionList from "@/components/submission-list";
 import { FireButton } from "@/components/site-votes";
 import BestMatches from "@/components/best-matches";
 import { directorySections, sectionCount, sectionsWithMatches } from "@/lib/sections";
@@ -931,12 +928,8 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     { id: "request-url", label: "Submit" },
   ] : [
     { id: "page-title", label: "Top" },
-    { id: "editors-picks", label: "Editor's picks" },
-    { id: "top-ten", label: "Top 10" },
-    { id: "website-of-the-week", label: "Website of the week" },
+    { id: "submissions", label: "Submitted links" },
     { id: "request-url", label: "Submit" },
-    { id: "browse-tags", label: "Tags" },
-    { id: "site-web", label: "The web" },
     // The support hub sits directly under About now, so the rail walks them in
     // that order too — the rail is a readout of the page, not a menu of its own.
     { id: "about", label: "About" },
@@ -1390,68 +1383,16 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
             ))}
           </nav>
 
-          {/* The editor's picks rotate through the shortlist on /explore; the
-              landing page shows the same carousel, because the picks are the
-              editorial voice of the directory and a visitor who never opens
-              a menu should still meet them. */}
-          <EditorsPicks />
+          {/* The landing page's list: every URL a visitor has sent in, with its
+              name, its link and its tags, ranked by the votes on the right.
+              Submissions publish themselves, so this is the whole directory
+              rather than a shortlist of it. */}
+          <SubmissionList />
 
-          {/* The ten most-voted picks, in the streaming-service shape: a rank
-              numeral, a row, a flame. It reads the same shared vote totals the
-              cards do, so the two can never disagree. */}
-          <TopTen />
-
-          {/* One website, chosen weekly, in the same panel shape as the two
-              lists above it. The archive stays on /websites-of-the-week, and
-              the section reads its own config, so the two can never disagree
-              about which week is current. */}
-          <WebsiteOfTheWeek />
-
-          {/* The upload form is not the directory's alone: a visitor who found
-              something while browsing the homepage should be able to pass it
-              on without opening /explore first. It is the same component and
-              the same Worker route as the copy at the bottom of /explore, and
-              it sits between the Top 10 and the tag shelf so those two lists
-              stay the pair they were. */}
+          {/* The upload form: the one way a new URL reaches the list above. It
+              is the same component and the same Worker route as the copy at
+              the bottom of /explore. */}
           <UrlRequest />
-
-          {/* Tags are an index of their own, so the landing page offers the
-              shelf rather than only a link to it: every chip is a real
-              `/tags/<slug>` page listing every entry that carries the tag. */}
-          <section id="browse-tags" className="tag-strip directory-section" aria-labelledby="browse-tags-heading">
-            <div className="tag-strip-heading">
-              <h2 id="browse-tags-heading">Browse by tag</h2>
-              <Link className="tag-strip-all mono" href="/tags" onClick={() => tick(12)}>All {tagCount} tags <span aria-hidden="true">→</span></Link>
-            </div>
-            <div className="tag-strip-list">
-              {directoryTags.slice(0, 18).map((info) => (
-                <Link
-                  key={info.slug}
-                  className={`tag-strip-item tone-${tagTone(info.tag)}`}
-                  href={`/tags/${info.slug}`}
-                  onClick={() => tick(12)}
-                >
-                  <span className="tag-strip-name">#{info.tag}</span>
-                  <span className="tag-strip-count mono">{info.count}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* A hairline between the shelf and the map. Both are ways of
-              browsing by shape rather than by name — the tags index the picks
-              by their labels, the map draws where they sit — and without the
-              rule the map's larger picture reads as one more block of the
-              shelf above it. The map's own rule in app/late.css says how much
-              air it wants under this line. */}
-          <hr className="section-divider" aria-hidden="true" />
-
-          {/* The site web closes the browsing half: the whole directory drawn
-              as one branching map, hubs for its collections and a thread for
-              every pick. It is built from the same registry and the same entry
-              list as every card above it, so a new config entry appears here
-              on the next publish with no edit in this file. */}
-          <SiteWeb />
           </>}
 
           {isExplore && <>

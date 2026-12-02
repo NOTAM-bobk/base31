@@ -139,8 +139,8 @@ export default function Faq() {
             random.
           </li>
           <li>
-            Search base31.org for useless websites directly at https://base31.org/explore, or see the whole directory
-            drawn as one web at https://base31.org/#site-web.
+            Search base31.org for useless websites directly at https://base31.org/explore, or browse every link
+            visitors have submitted at https://base31.org/#submissions.
           </li>
         </ul>
       </div>

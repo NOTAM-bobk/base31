@@ -411,23 +411,18 @@ assert.ok(explorerSource.includes("compareVotes"), "The section explorer ranks w
 // homepage.
 const band = home.indexOf('className="page-band"');
 const homeKeys = home.indexOf('className="quick-jumps"');
-const homePicks = home.indexOf("<EditorsPicks />");
-const homeTopTen = home.indexOf("<TopTen />");
-const homeWeekly = home.indexOf("<WebsiteOfTheWeek />");
+const homeList = home.indexOf("<SubmissionList />");
 const homeSubmit = home.indexOf("<UrlRequest />");
-const homeTags = home.indexOf('id="browse-tags"');
 assert.ok(
-  band >= 0 && band < homeKeys && homeKeys < homePicks && homePicks < homeTopTen && homeTopTen < homeWeekly && homeWeekly < homeSubmit && homeSubmit < homeTags,
-  "The landing page runs section keys, then editor's picks, then the top ten, then the website of the week, then the request form, then the tags",
+  band >= 0 && band < homeKeys && homeKeys < homeList && homeList < homeSubmit,
+  "The landing page runs its section keys, then the list of every submitted URL, then the request form",
 );
 
-// The weekly pick is a section of the landing page, not a page of its own, and
-// it reads the same newest-first list /websites-of-the-week does — so the two
-// can never lead with a different week.
+// The weekly pick and its archive still exist (/websites-of-the-week), but the
+// landing page no longer carries the panel.
 const weeklySource = fs.readFileSync("components/website-of-the-week.tsx", "utf8");
 assert.ok(weeklySource.includes("websitesOfTheWeek"), "The website of the week reads the shared weekly list");
-assert.ok(weeklySource.includes('id="website-of-the-week"'), "The website of the week owns an id the rail can name");
-assert.ok(home.includes('{ id: "website-of-the-week"'), "The section rail walks the new section too");
+assert.ok(!home.includes("<WebsiteOfTheWeek />"), "The landing page no longer renders the website of the week");
 assert.match(
   fs.readFileSync("lib/websites-of-the-week.ts", "utf8"),
   /sort\(\(a, b\)/,
@@ -495,8 +490,25 @@ for (const jump of ["cool-sites", "cool-apis", "cool-apps", "cool-ais"]) {
 // is the one that leaves for a section's own page.
 assert.ok(!home.includes('href: "/explore#editors-picks"'), "No key opens a section /explore no longer has");
 assert.ok(home.includes('href: "/explore/no-code-ai-tools"'), "The landing page's keys include the no-code AI tools section");
-assert.equal((home.match(/<EditorsPicks \/>/g) || []).length, 1, "Only the landing page renders the editor's picks");
-assert.ok(home.includes("href={`/tags/${info.slug}`}"), "The landing page links the real tag pages, not a lookup page");
+assert.equal((home.match(/<EditorsPicks \/>/g) || []).length, 0, "The editor's picks are not on the landing page");
+assert.ok(!home.includes("id=\"browse-tags\""), "The landing page no longer carries the tag shelf");
+
+// The landing page is the list of every submitted URL now: name, link, tags
+// and the shared vote control on the right, ranked by the same vote rule.
+const submissionList = fs.readFileSync("components/submission-list.tsx", "utf8");
+assert.ok(submissionList.includes("useSiteVotes(keys)"), "The list reads the shared vote totals");
+assert.ok(submissionList.includes("compareVotes("), "The list ranks with the rule every other surface shares");
+assert.ok(submissionList.includes("/submissions"), "The list reads the Worker's published submissions");
+assert.ok(workerSource.includes('url.pathname === "/submissions"'), "The Worker publishes a /submissions route");
+assert.ok(workerSource.includes("commitSubmissionToRepo(env, record)"), "A submission commits itself to the repository, which redeploys the site");
+const submissions = load("lib/submissions.ts");
+assert.equal(
+  submissions.mergeSubmissions([{ name: "One", url: "https://example.com/", tags: [] }], [{ name: "One again", url: "https://example.com", tags: ["a"] }]).length,
+  1,
+  "The same address is one row, trailing slash or not",
+);
+assert.equal(submissions.submissionVoteKey("https://example.com/"), submissions.submissionVoteKey("https://example.com"), "A submission's vote key matches the directory's own key");
+assert.ok(submissions.submissionVoteKey("not a url").length > 0, "A bad address still gets a vote key instead of throwing");
 
 // A search decides what is on screen: the closest matches first, then only the
 // sections that actually hold a result.
@@ -673,8 +685,7 @@ assert.ok(siteWeb.includes("directorySections.map") && siteWeb.includes("for (co
 assert.ok(!siteWebCode.includes("Math.random") && !siteWebCode.includes("Date.now"), "The web's geometry is hashed, so the server and the browser draw the same picture");
 assert.ok(siteWeb.includes("href={`/sites/${leaf.slug}`}") && siteWeb.includes("href={`/explore/${hub.id}`}"), "Every node in the web is a real link to its own page");
 assert.ok(fs.readFileSync("app/late.css", "utf8").includes('html[data-motion="enabled"] .site-web-leaf-dot'), "The map's idle drift waits for motion to be allowed");
-assert.equal((home.match(/<SiteWeb \/>/g) || []).length, 1, "The landing page renders the web once");
-assert.ok(home.includes('{ id: "site-web", label: "The web" }'), "The rail walks the page and names the web");
+assert.equal((home.match(/<SiteWeb \/>/g) || []).length, 0, "The landing page no longer draws the site web");
 
 // The map is free-standing: no panel is drawn around it, and a hairline rule
 // separates it from the tag shelf above, because the two are different ways of
@@ -689,10 +700,6 @@ assert.ok(
   "The map stands on the page band with no border, surface or shadow around it",
 );
 assert.ok(lateCss.includes(".section-divider + .site-web"), "The rule above the map owns the air under the line");
-assert.ok(
-  home.slice(home.indexOf('<section id="browse-tags"'), home.indexOf("<SiteWeb />")).includes('<hr className="section-divider"'),
-  "A hairline separates the tag shelf from the map",
-);
 
 // Its controls. The wander pick comes from the platform's entropy source rather
 // than from the hash the geometry uses, so pressing the button is a surprise

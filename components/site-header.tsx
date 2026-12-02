@@ -1,6 +1,5 @@
 "use client";
 
-import GithubStats from "@/components/github-stats";
 import { tick } from "@/lib/haptics";
 
 /* The site header: the wordmark, the navigation links, and the account-level
@@ -46,10 +45,6 @@ export default function SiteHeader({
           <a href="/blog" onClick={() => tick(12)}>Blog</a>
         </nav>
         <div className="header-actions">
-          {/* The header used to carry a Share button; it shows the
-              repository's commit count now and links to the source. The
-              share sheet is still reachable with the S shortcut. */}
-          <GithubStats />
           <button
             type="button"
             className="icon-button theme-toggle"

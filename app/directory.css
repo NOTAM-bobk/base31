@@ -1037,3 +1037,34 @@ html[data-theme="light"] .top-ten-rank { -webkit-text-stroke-color: color-mix(in
     padding-right: max(0px, env(safe-area-inset-right));
   }
 }
+
+/* The submitted-URL list that now leads the landing page. Each row is one
+   published submission: its name and link on the left, its tags under them,
+   and the shared vote control on the right. The list is ranked by those votes,
+   so the rank numeral is decoration and the list itself carries the order. */
+.submission-list { margin-top: 28px; }
+.submission-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.submission-heading h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); }
+.submission-count { font-size: 12px; color: var(--muted, #8b93a1); }
+.submission-note { max-width: 62ch; margin: 8px 0 0; color: var(--muted, #8b93a1); }
+.submission-rows { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.submission-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.24));
+  border-radius: 10px;
+  background: var(--surface, rgba(127, 127, 127, 0.06));
+}
+.submission-rank { flex: none; width: 1.6em; font-size: 12px; color: var(--muted, #8b93a1); }
+.submission-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.submission-name { font-weight: 700; color: var(--link, #3b82f6); text-decoration: none; }
+.submission-name:hover, .submission-name:focus-visible { text-decoration: underline; }
+.submission-link { font-size: 11px; color: var(--muted, #8b93a1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.submission-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.submission-vote { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.submission-total { font-size: 11px; color: var(--muted, #8b93a1); }
+.submission-empty { margin: 18px 0 0; color: var(--muted, #8b93a1); }
+@media (max-width: 640px) {
+  .submission-row { flex-wrap: wrap; }
+  .submission-vote { width: 100%; margin-left: 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}

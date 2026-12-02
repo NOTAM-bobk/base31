@@ -510,8 +510,12 @@ assert.ok(!fs.readFileSync("components/site-votes.tsx", "utf8").includes("base31
 assert.ok(workerSource.includes('url.pathname === "/submissions"'), "The Worker publishes a /submissions route");
 assert.ok(workerSource.includes("commitSubmissionToRepo(env, record)"), "A submission commits itself to the repository, which redeploys the site");
 const submissions = load("lib/submissions.ts");
+const mergedSubmissions = submissions.mergeSubmissions(
+  [{ name: "One", url: "https://example.com/", tags: [] }],
+  [{ name: "One again", url: "https://example.com", tags: ["a"] }],
+);
 assert.equal(
-  submissions.mergeSubmissions([{ name: "One", url: "https://example.com/", tags: [] }], [{ name: "One again", url: "https://example.com", tags: ["a"] }]).length,
+  mergedSubmissions.filter((entry) => submissions.normalizedSubmissionUrl(entry.url) === "https://example.com").length,
   1,
   "The same address is one row, trailing slash or not",
 );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { tick } from "@/lib/haptics";
 
 /** One row in the rail. `meta` is the quiet count on the right, `icon` names
@@ -37,21 +37,17 @@ const SEARCH_HREF = "/explore";
  */
 export default function SideRail({
   links,
-  categories,
   submit,
   current = "",
 }: {
   /** The site's own pages, drawn directly under the search row. */
   links: RailLink[];
-  /** The directory's collections: the group that folds away. */
-  categories: RailLink[];
   /** The one row at the foot of the rail. */
   submit: RailLink;
   /** The path this page already is, marked as the current row. */
   current?: string;
 }) {
   const search = useRef<HTMLAnchorElement>(null);
-  const [open, setOpen] = useState(true);
 
   // `⌘K` / `Ctrl+K` makes the same trip the Search row does. Bound on the
   // document so it works wherever the visitor's focus is, and harmless at
@@ -66,11 +62,6 @@ export default function SideRail({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const fold = useCallback(() => {
-    tick(8);
-    setOpen((value) => !value);
-  }, []);
-
   return (
     <aside className="side-rail" aria-label="Directory navigation">
       <a className="side-rail-search" href={SEARCH_HREF} ref={search} onClick={() => tick(12)}>
@@ -82,26 +73,6 @@ export default function SideRail({
       <nav className="side-rail-nav" aria-label="Site pages">
         {links.map((link) => <RailRow key={link.href} link={link} current={current} />)}
       </nav>
-
-      <div className="side-rail-group">
-        <button
-          type="button"
-          className="side-rail-group-head"
-          aria-expanded={open}
-          aria-controls="side-rail-categories"
-          onClick={fold}
-        >
-          <span>Categories</span>
-          <span className={`side-rail-chevron${open ? " is-open" : ""}`} aria-hidden="true">⌄</span>
-        </button>
-        {/* Folded with the `hidden` attribute rather than a class, so the rows
-            are out of the tab order as well as off the screen. */}
-        <div id="side-rail-categories" hidden={!open}>
-          <nav className="side-rail-nav" aria-label="Directory collections">
-            {categories.map((link) => <RailRow key={link.href} link={link} current={current} />)}
-          </nav>
-        </div>
-      </div>
 
       <a className="side-rail-submit" href={submit.href} onClick={() => tick(10)}>
         <RailIcon name={submit.icon} />

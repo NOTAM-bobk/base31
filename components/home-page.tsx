@@ -13,7 +13,6 @@ import { SITE_GLYPHS } from "@/components/site-glyphs";
 import Cursor from "@/components/cursor";
 import Faq from "@/components/faq";
 import DirectoryNotifications from "@/components/directory-notifications";
-import UrlRequest from "@/components/url-request";
 import FooterSponsor from "@/components/footer-sponsor";
 import CoolSites from "@/components/cool-sites";
 import CoolApis from "@/components/cool-apis";
@@ -24,9 +23,9 @@ import SideRail, { type RailLink } from "@/components/side-rail";
 import { useDialogFocus } from "@/lib/dialog-focus";
 import { LOCALES, type Dictionary, type Locale, EN } from "@/lib/i18n";
 import { resetConsent, useConsent } from "@/lib/consent";
-import coolSites, { searchCoolSites } from "@/lib/cool-sites";
-import coolApis, { searchCoolApis } from "@/lib/cool-apis";
-import coolApps, { searchCoolApps } from "@/lib/cool-apps";
+import { searchCoolSites } from "@/lib/cool-sites";
+import { searchCoolApis } from "@/lib/cool-apis";
+import { searchCoolApps } from "@/lib/cool-apps";
 import { tick } from "@/lib/haptics";
 import { useSiteTheme } from "@/lib/theme";
 import { isFireActive, readFireStamps, stampFire } from "@/lib/fires";
@@ -34,7 +33,7 @@ import SectionRail, { type RailSection } from "@/components/section-rail";
 import HeroStats from "@/components/hero-stats";
 import CoolAis from "@/components/cool-ais";
 import Freshness from "@/components/freshness";
-import { allCoolAis, searchCoolAis, detailPath, directoryEntries, tagTone } from "@/lib/directory";
+import { searchCoolAis, detailPath, directoryEntries, tagTone } from "@/lib/directory";
 // Aliased because the component below builds its own `allTags` for the filter
 // chips — that one counts the featured sites alone and carries no slug.
 import { tagCount } from "@/lib/tags";
@@ -43,7 +42,7 @@ import { matchesQuery } from "@/lib/search";
 import SubmissionList from "@/components/submission-list";
 import { FireButton } from "@/components/site-votes";
 import BestMatches from "@/components/best-matches";
-import { directorySections, sectionCount, sectionsWithMatches } from "@/lib/sections";
+import { directorySections, sectionsWithMatches } from "@/lib/sections";
 import { compareVotes } from "@/lib/vote-ranking";
 import { COUNTER_PROXY } from "@/lib/counter-proxy";
 
@@ -103,7 +102,7 @@ const drawerSearchIndex: DrawerSearchItem[] = directoryEntries.map(({ name, slug
 // The submission, as its own row: the desktop rail puts it at its foot and the
 // drawer keeps it as the last row of its categories. Defined once, at module
 // scope, so both render the same object rather than two copies of one link.
-const SUBMIT_LINK: RailLink = { href: "/explore#request-url", label: "Submit a URL", icon: "plus" };
+const SUBMIT_LINK: RailLink = { href: "/submit", label: "Submit a URL", icon: "plus" };
 
 const visibleSites = (sites as Site[]).filter((site) => site.show !== false);
 
@@ -928,11 +927,9 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     { id: "cool-apps", label: dict.coolApps },
     { id: "cool-ais", label: dict.coolAis },
     { id: "no-code-ai-tools", label: dict.noCodeAiTools },
-    { id: "request-url", label: "Submit" },
   ] : [
     { id: "page-title", label: "Top" },
     { id: "submissions", label: "Submitted links" },
-    { id: "request-url", label: "Submit" },
     // The support hub sits directly under About now, so the rail walks them in
     // that order too — the rail is a readout of the page, not a menu of its own.
     { id: "about", label: "About" },
@@ -942,23 +939,10 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     { id: "updates", label: "Updates" },
   ]), [dict, isExplore]);
 
-  // The navigation both the phone's drawer and the desktop rail draw. "The
-  // directory's own collections" is its sections: every row is a plain link to
-  // /explore with that section's id as the hash, so the browser loads the page
-  // and scrolls to the list the visitor asked for without any routing code.
-  // "The site's own pages" is the rest of base31. One list each, so the two
+  // The navigation both the phone's drawer and the desktop rail draw.
+  // "The site's own pages" is the rest of base31. One list, so the two
   // navigations can never disagree about where something lives; the glyph on
   // each row is the rail's, and the drawer simply ignores it.
-  const directoryNavLinks = useMemo<RailLink[]>(() => [
-    { href: "/explore", label: "Everything", meta: `${allSites.length} sites`, icon: "grid" },
-    { href: "/explore#sites", label: dict.featured, meta: `${allSites.length}`, icon: "bookmark" },
-    { href: "/explore#cool-sites", label: dict.coolSites, meta: `${coolSites.length}`, icon: "compass" },
-    { href: "/explore#cool-apis", label: dict.coolApis, meta: `${coolApis.length}`, icon: "braces" },
-    { href: "/explore#cool-apps", label: dict.coolApps, meta: `${coolApps.length}`, icon: "cube" },
-    { href: "/explore#cool-ais", label: dict.coolAis, meta: `${allCoolAis.length}`, icon: "sparkle" },
-    { href: "/explore#no-code-ai-tools", label: dict.noCodeAiTools, meta: `${sectionCount("no-code-ai-tools")}`, icon: "wand" },
-  ], [allSites.length, dict]);
-
   const siteNavLinks = useMemo<RailLink[]>(() => [
     { href: "/blog", label: "Blog", icon: "article" },
     { href: "/tools", label: "Tool guides", icon: "tools" },
@@ -967,7 +951,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     { href: "/websites-of-the-week", label: "Website of the week", icon: "trophy" },
     { href: "/stats", label: "Stats", icon: "chart" },
     { href: "/quality-report", label: "Quality report", icon: "shield" },
-    { href: "/about", label: "About us", icon: "info" },
   ], []);
 
   // How many off-directory picks the same search found — the cool sites, the
@@ -1222,8 +1205,7 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
       <NavDrawer
         open={navOpen}
         onClose={() => setNavOpen(false)}
-        categories={[...directoryNavLinks, SUBMIT_LINK]}
-        more={siteNavLinks}
+        more={[...siteNavLinks, SUBMIT_LINK]}
         searchIndex={drawerSearchIndex}
       />
 
@@ -1233,7 +1215,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
           double is offered at either end. */}
       <SideRail
         links={siteNavLinks}
-        categories={directoryNavLinks}
         submit={SUBMIT_LINK}
         current={isExplore ? "/explore" : ""}
       />
@@ -1291,9 +1272,9 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
               <span className="surprise-icon" aria-hidden="true">↯</span>
               <span className="surprise-label">{dict.surprise}</span>
             </button>
-            {/* The submission form is on both faces now, so the button
-                anchors to the copy the visitor is already looking at. */}
-            <a className="submit-url-link" href="#request-url"><span className="submit-url-icon" aria-hidden="true">＋</span><span>Submit a URL</span><span className="submit-url-arrow" aria-hidden="true">↗</span></a>
+            {/* The submission is its own page, so this opens it rather than
+                anchoring to a copy of the form. */}
+            <a className="submit-url-link" href="/submit"><span className="submit-url-icon" aria-hidden="true">＋</span><span>Submit a URL</span><span className="submit-url-arrow" aria-hidden="true">↗</span></a>
           </div>
           {/* The directory's search. The landing page has no list to filter,
               so its hero carries the explore call to action instead and the
@@ -1355,47 +1336,12 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
               state, its filters, its polling — and so the section order its
               tests pin stays in one readable place. */}
           {!isExplore && <>
-          {/* The landing page's way in. The lists themselves live on
-              `/explore`, so every key here is a link into that page's own
-              section (or into one of the derived indexes), not an anchor into
-              this one. They lead the band, above the editor's picks and the
-              top ten, because the whole job of the landing page is to get a
-              visitor into the list. */}
-          <nav className="quick-jumps" aria-label="Jump to a section">
-            {[
-              { href: "/explore#sites", label: dict.featured, count: `${allSites.length} sites` },
-              { href: "/explore#cool-sites", label: dict.coolSites, count: `${coolSites.length} sites` },
-              { href: "/explore#cool-apis", label: dict.coolApis, count: `${coolApis.length} APIs` },
-              { href: "/explore#cool-apps", label: dict.coolApps, count: `${coolApps.length} apps` },
-              { href: "/explore#cool-ais", label: dict.coolAis, count: `${allCoolAis.length} AIs` },
-              // The only key that leaves for a page rather than a section of this
-              // one: no-code AI tools has a subsite of its own, like every other
-              // section, and nothing on the landing page lists it yet.
-              { href: "/explore/no-code-ai-tools", label: dict.noCodeAiTools, count: `${sectionCount("no-code-ai-tools")} tools` },
-              { href: "/tags", label: "Tags", count: `${tagCount} tags` },
-              { href: "/recently-added", label: "Recently added", count: `${recentlyAdded.length} dated` },
-              { href: "/quality-report", label: "Quality report", count: "reviews" },
-            ].map((jump) => (
-              <a key={jump.href} className="quick-jump" href={jump.href} onClick={() => tick(12)}>
-                <span className="quick-jump-label">{jump.label}</span>
-                <span className="quick-jump-meta">
-                  <span className="quick-jump-count mono">{jump.count}</span>
-                  <span className="quick-jump-arrow mono" aria-hidden="true">→</span>
-                </span>
-              </a>
-            ))}
-          </nav>
-
           {/* The landing page's list: every URL a visitor has sent in, with its
               name, its link and its tags, ranked by the votes on the right.
               Submissions publish themselves, so this is the whole directory
               rather than a shortlist of it. */}
           <SubmissionList />
 
-          {/* The upload form: the one way a new URL reaches the list above. It
-              is the same component and the same Worker route as the copy at
-              the bottom of /explore. */}
-          <UrlRequest />
           </>}
 
           {isExplore && <>
@@ -1403,41 +1349,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
               block, above the sections that hold them. It renders nothing at
               all while there is no query, and nothing when nothing matched. */}
           <BestMatches query={query} />
-
-          {/* The section keys, for the visitor who would rather browse than
-              type. Each one is an in-page anchor, so it needs no routing: the
-              browser scrolls, the section's own scroll-margin keeps it clear
-              of the header, and the rail follows the move like any other
-              scroll. They hide while there is a question on screen, because
-              the list of what matched is the answer and not a menu.
-
-              The editor's picks carousel used to lead this page. It is the
-              landing page's now, and only the landing page's: /explore exists
-              to be searched. */}
-          {!query.trim() && <nav className="quick-jumps" aria-label="Jump to a section">
-            {[
-              { href: "#sites", label: dict.featured, count: `${allSites.length} sites` },
-              { href: "#cool-sites", label: dict.coolSites, count: `${coolSites.length} sites` },
-              { href: "#cool-apis", label: dict.coolApis, count: `${coolApis.length} APIs` },
-              { href: "#cool-apps", label: dict.coolApps, count: `${coolApps.length} apps` },
-              { href: "#cool-ais", label: dict.coolAis, count: `${allCoolAis.length} AIs` },
-              { href: "#no-code-ai-tools", label: dict.noCodeAiTools, count: `${sectionCount("no-code-ai-tools")} tools` },
-              // The two in-page jumps above are anchors; these three leave the
-              // page for the derived indexes. They are grouped last so the row
-              // still reads as "browse this page, then browse the whole thing".
-              { href: "/recently-added", label: "Recently added", count: `${recentlyAdded.length} dated` },
-              { href: "/tags", label: "Tags", count: `${tagCount} tags` },
-              { href: "/quality-report", label: "Quality report", count: "reviews" },
-            ].map((jump) => (
-              <a key={jump.href} className="quick-jump" href={jump.href} onClick={() => tick(12)}>
-                <span className="quick-jump-label">{jump.label}</span>
-                <span className="quick-jump-meta">
-                  <span className="quick-jump-count mono">{jump.count}</span>
-                  <span className="quick-jump-arrow mono" aria-hidden="true">→</span>
-                </span>
-              </a>
-            ))}
-          </nav>}
 
         {showSites && (
         <section id="sites" className={`directory-section${sitesVibrating ? " is-vibrating" : ""}`} aria-labelledby="sites-heading">
@@ -1735,9 +1646,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
         <CoolAis dict={dict} query={query} />
         </>}
 
-        <hr className="section-divider" aria-hidden="true" />
-
-        <UrlRequest />
 
           </>}
 
@@ -1805,18 +1713,12 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
           </nav>
           <nav className="footer-col" aria-labelledby="footer-col-company">
             <h3 id="footer-col-company">Company</h3>
-            <a href="/about">About us</a>
-            <a href="/our-story">Our story</a>
             <a href="/sponsor">Sponsor</a>
-            <a href="/security">Security</a>
             <a href="mailto:hello@base31.org">Contact</a>
           </nav>
           <nav className="footer-col" aria-labelledby="footer-col-community">
             <h3 id="footer-col-community">Community</h3>
-            {/* The submission form is on both faces of this component — the
-                landing page and /explore — so the anchor resolves in place on
-                either one instead of sending a directory visitor home. */}
-            <a href="#request-url">Submit a URL</a>
+            <a href="/submit">Submit a URL</a>
             <a href="mailto:hello@base31.org?subject=base31%20bug%20report">Bug report</a>
             <a href="/admin/community-sites">Moderation</a>
           </nav>

@@ -65,9 +65,9 @@ const sprite = entries.find(item => item.url === "https://spriteframe.com/png-to
 assert.equal(sprite.sectionId, "cool-sites");
 assert.equal(entries.filter(item => item.url === sprite.url).length, 1);
 const homeSource = fs.readFileSync("components/home-page.tsx", "utf8");
-// The section keys hide while there is a question on screen — where the search
-// is, the list of what matched is the answer and not a menu.
-assert.ok(homeSource.includes('!query.trim() && <nav className="quick-jumps"'));
+// The collection buttons are gone from the band: the list of what matched is
+// the answer and not a menu.
+assert.ok(!homeSource.includes('className="quick-jumps"'), "No button row to the collections is left on either page");
 assert.ok(homeSource.includes('<BestMatches query={query} />'), "A search answers with the best matches first");
 assert.ok(fs.readFileSync("components/link-strip.tsx", "utf8").includes('useSiteVotes(items.map('), "Ranking includes votes for cards beyond the preview");
 assert.equal(new Set(entries.map((entry) => entry.slug)).size, entries.length, "Detail slugs must be unique");
@@ -207,10 +207,10 @@ assert.ok(fs.readFileSync("components/donation-board.tsx", "utf8").includes(kori
 const referrals = JSON.parse(fs.readFileSync("config/referrals.json", "utf8"));
 assert.ok(referrals.some(item => item.url === "https://supportkori.com/aff/EQvZmCrx" && item.show === true));
 const home = fs.readFileSync("components/home-page.tsx", "utf8");
-for (const href of ["/about", "/our-story"]) {
-  assert.ok(home.includes(`href="${href}"`));
-  assert.ok(fs.readFileSync("components/about-section.tsx", "utf8").includes(`href="${href}"`));
+for (const href of ["/about", "/our-story", "/security"]) {
+  assert.ok(!home.includes(`href="${href}"`), `The removed ${href} page is not linked from the homepage`);
 }
+assert.ok(!fs.readFileSync("components/about-section.tsx", "utf8").includes("about-page-card"), "The about section keeps no link cards to the removed pages");
 // The footer carries the copyright, and the about section no longer repeats the
 // four topic tags or the sparkle-gif credit under it.
 assert.ok(home.includes("Copyright © 2026 base31.org"), "The footer must show the 2026 copyright");
@@ -262,8 +262,8 @@ assert.ok(fs.readFileSync("components/standalone-header.tsx", "utf8").includes("
 assert.ok(footerCss.includes(".page-state.has-header"), "The header-aware height rule lives with the other corrections");
 // Support starts closed, so the page does not lead with donation appeals.
 assert.ok(fs.readFileSync("components/support-section.tsx", "utf8").includes("useState(true)"), "The support section must start collapsed");
-assert.ok(fs.readFileSync("app/our-story/page.tsx", "utf8").includes('canonical: "/our-story"'));
-assert.ok(fs.readFileSync("app/sitemap.ts", "utf8").includes("/our-story"));
+assert.ok(!fs.existsSync("app/our-story") && !fs.existsSync("app/about") && !fs.existsSync("app/security"), "The About us, Our story and Security pages are gone");
+assert.ok(!fs.readFileSync("app/sitemap.ts", "utf8").includes("/our-story") && !fs.readFileSync("app/sitemap.ts", "utf8").includes("/about"), "The sitemap no longer lists the removed pages");
 
 // The directory moved off the landing page and onto /explore, and a phone
 // reaches it through the header's drawer. The two halves of home-page.tsx have
@@ -294,8 +294,8 @@ assert.match(
   "Only the panel itself is interactive",
 );
 assert.ok(
-  drawerSource.includes('{exploreOpen ? "Close" : "Open"}') && drawerSource.includes('{moreOpen ? "Close" : "Open"}'),
-  "Each list in the drawer carries a text control that folds it away",
+  drawerSource.includes('{moreOpen ? "Close" : "Open"}') && !drawerSource.includes("Explore:") && !drawerSource.includes("toggleExplore"),
+  "The pages list carries a text control that folds it away",
 );
 
 // The desktop side rail: the wide screen's navigation, drawn from the same two
@@ -305,15 +305,16 @@ assert.ok(
 // submission at its foot — and the `⌘K` printed on its search row has to be
 // bound, or it is a hint nobody can press.
 const railSource = fs.readFileSync("components/side-rail.tsx", "utf8");
-assert.ok(home.includes("<SideRail") && home.includes("categories={directoryNavLinks}") && home.includes("links={siteNavLinks}"), "The rail draws the same two lists the drawer does");
-assert.ok(home.includes("categories={[...directoryNavLinks, SUBMIT_LINK]}"), "The drawer keeps the submission as the last row of its categories");
+assert.ok(home.includes("<SideRail") && home.includes("links={siteNavLinks}"), "The rail draws the site's own pages");
+assert.ok(home.includes("more={[...siteNavLinks, SUBMIT_LINK]}"), "The drawer keeps the submission as its last row");
+assert.ok(!home.includes("directoryNavLinks") && !home.includes("quick-jump"), "No buttons to the collections are left in the navigation or the band");
 assert.equal((home.match(/const SUBMIT_LINK: RailLink = \{/g) || []).length, 1, "One submission link serves both navigations");
 assert.ok(home.includes('current={isExplore ? "/explore" : ""}'), "The rail is told which page it is on, so it can mark that row");
 assert.ok(railSource.includes("aria-current={here ? \"page\" : undefined}"), "The row for the current page is marked for assistive technology");
 assert.ok(railSource.includes("event.metaKey || event.ctrlKey") && railSource.includes('event.key.toLowerCase() !== "k"'), "⌘K and Ctrl+K are bound to the rail's search row");
 assert.ok(railSource.includes('if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;'), "The shortcut only answers ⌘K, and never swallows another key");
-assert.ok(railSource.includes('aria-expanded={open}') && railSource.includes('aria-controls="side-rail-categories"') && railSource.includes("hidden={!open}"), "The collections fold behind a real disclosure");
-assert.ok(railSource.includes("link.meta"), "Each collection's count is printed from its own row's data");
+assert.ok(!railSource.includes("side-rail-categories") && !drawerSource.includes("nav-drawer-explore"), "The rail and the drawer list no collections at all");
+assert.ok(railSource.includes("link.meta") && drawerSource.includes("link.meta"), "Each page's count is printed from its own row's data");
 assert.ok(!railSource.includes("next/link") && railSource.includes('href={link.href}'), "Every row is an ordinary link, so the rail needs no routing code");
 
 // The rail is a fixed column that takes its width out of the page rather than
@@ -331,9 +332,9 @@ assert.ok(
   "The page band is re-measured against the space the rail leaves",
 );
 assert.ok(/\.side-rail-link\.is-current::before \{[^}]*background: var\(--live\)/.test(railBlock), "The current row carries a bar on the rail's own edge");
-assert.ok(/\.side-rail-group-head \{[^}]*text-transform: uppercase;/.test(railBlock), "The collections' heading is set as a quiet group label");
+assert.ok(!railCss.includes("side-rail-group"), "No collections group is left to style");
 assert.ok(/\.side-rail-submit \{[^}]*margin-top: auto;/.test(railBlock), "The submission is held at the foot of the column");
-assert.ok(drawerSource.includes("aria-expanded={exploreOpen}"), "A fold control reports whether its group is open");
+assert.ok(drawerSource.includes("aria-expanded={moreOpen}"), "A fold control reports whether its group is open");
 assert.ok(drawerSource.includes("searchScore"), "The panel ranks its own results with the directory's own rule");
 assert.ok(drawerSource.includes("href={`/sites/${item.slug}`}"), "A result listed in the panel opens that pick's detail page");
 assert.ok(drawerSource.includes("href={`/explore?q=${encodeURIComponent(trimmed)}`}"), "The panel still hands the query to the full directory");
@@ -374,9 +375,9 @@ assert.ok(fs.readFileSync("app/directory.css", "utf8").includes("@media (max-wid
 // hash is a quiet no-op that scrolls nowhere.
 // The hashes the drawer and the landing page's keys offer, one entry each.
 const drawerHashes = [...new Set([...home.matchAll(/"\/explore#([a-z0-9-]+)"/g)].map((match) => match[1]))];
-assert.equal(drawerHashes.length, 7, "The drawer lists every directory section");
+assert.equal(drawerHashes.length, 0, "No collection button is left in the drawer or the band");
 const sectionIds = new Set();
-for (const file of ["components/home-page.tsx", "components/editors-picks.tsx", "components/top-ten.tsx", "components/cool-sites.tsx", "components/cool-apis.tsx", "components/cool-apps.tsx", "components/cool-ais.tsx", "components/url-request.tsx"]) {
+for (const file of ["components/home-page.tsx", "components/editors-picks.tsx", "components/top-ten.tsx", "components/cool-sites.tsx", "components/cool-apis.tsx", "components/cool-apps.tsx", "components/cool-ais.tsx", "components/submit-wizard.tsx"]) {
   const source = fs.readFileSync(file, "utf8");
   for (const [, id] of source.matchAll(/id="([a-z0-9-]+)"/g)) sectionIds.add(id);
   for (const [, id] of source.matchAll(/id: "([a-z0-9-]+)"/g)) sectionIds.add(id);
@@ -410,13 +411,13 @@ assert.ok(explorerSource.includes("compareVotes"), "The section explorer ranks w
 // themselves stay on that page — a bare "#sites" would scroll nowhere from the
 // homepage.
 const band = home.indexOf('className="page-band"');
-const homeKeys = home.indexOf('className="quick-jumps"');
 const homeList = home.indexOf("<SubmissionList />");
-const homeSubmit = home.indexOf("<UrlRequest />");
 assert.ok(
-  band >= 0 && band < homeKeys && homeKeys < homeList && homeList < homeSubmit,
-  "The landing page runs its section keys, then the list of every submitted URL, then the request form",
+  band >= 0 && band < homeList,
+  "The landing page runs its band, then the list of every submitted URL",
 );
+assert.ok(!home.includes("<UrlRequest />") && !home.includes("Found a keeper"), "The inline submission box is gone from the pages");
+assert.ok(home.includes('href="/submit"'), "The submission lives on its own page now");
 
 // The weekly pick and its archive still exist (/websites-of-the-week), but the
 // landing page no longer carries the panel.
@@ -478,18 +479,11 @@ assert.ok(
 );
 // The directory button counts picks, not sites: the "N sites" prefix is gone.
 assert.ok(!home.includes("{allSites.length} sites · "), "The Explore the directory button no longer counts sites");
-// The form is on both faces, so the hero anchors to the copy on screen and the
-// drawer keeps its link into /explore's own section.
-assert.ok(home.includes('href="#request-url"'), "The hero's submit button anchors to the form on the current page");
-assert.match(home, /href: "\/explore#sites"/, "The landing page's section keys point into /explore");
-for (const jump of ["cool-sites", "cool-apis", "cool-apps", "cool-ais"]) {
-  assert.ok(home.includes(`href: "/explore#${jump}"`), `The landing page's keys include the ${jump} section`);
-}
-// Editor's picks is the landing page's now, and only the landing page's, so no
-// key offers a hash /explore does not have. No-code AI tools has a key, and it
-// is the one that leaves for a section's own page.
-assert.ok(!home.includes('href: "/explore#editors-picks"'), "No key opens a section /explore no longer has");
-assert.ok(home.includes('href: "/explore/no-code-ai-tools"'), "The landing page's keys include the no-code AI tools section");
+// The submission is a page of its own now, so both the hero and the footer
+// open it instead of anchoring to a form that no longer exists.
+assert.ok(home.includes('className="submit-url-link" href="/submit"'), "The hero's submit button opens the submission page");
+assert.ok(!home.includes("/explore#"), "The landing page's band carries no key to any collection");
+assert.ok(!home.includes('href: "/explore/no-code-ai-tools"'), "No collection button is left in the landing page's band");
 assert.equal((home.match(/<EditorsPicks \/>/g) || []).length, 0, "The editor's picks are not on the landing page");
 assert.ok(!home.includes("id=\"browse-tags\""), "The landing page no longer carries the tag shelf");
 
@@ -510,12 +504,14 @@ assert.ok(!fs.readFileSync("components/site-votes.tsx", "utf8").includes("base31
 assert.ok(workerSource.includes('url.pathname === "/submissions"'), "The Worker publishes a /submissions route");
 assert.ok(workerSource.includes("commitSubmissionToRepo(env, record)"), "A submission commits itself to the repository, which redeploys the site");
 const submissions = load("lib/submissions.ts");
+// The committed list already holds the Worker's own auto-committed entries, so
+// the test asks about one address it knows is not in it.
 const mergedSubmissions = submissions.mergeSubmissions(
-  [{ name: "One", url: "https://example.com/", tags: [] }],
-  [{ name: "One again", url: "https://example.com", tags: ["a"] }],
+  [{ name: "One", url: "https://one-row.invalid/", tags: [] }],
+  [{ name: "One again", url: "https://one-row.invalid", tags: ["a"] }],
 );
 assert.equal(
-  mergedSubmissions.filter((entry) => submissions.normalizedSubmissionUrl(entry.url) === "https://example.com").length,
+  mergedSubmissions.filter((entry) => submissions.normalizedSubmissionUrl(entry.url) === "https://one-row.invalid").length,
   1,
   "The same address is one row, trailing slash or not",
 );
@@ -734,8 +730,15 @@ assert.ok(fs.readFileSync("app/layout.tsx", "utf8").includes('"the useless web"'
 
 // The submission box no longer claims a private review queue, and the rule
 // that styled that line went with it.
-const urlRequestSource = fs.readFileSync("components/url-request.tsx", "utf8");
-assert.ok(!urlRequestSource.includes("Private review queue"), "The submission box no longer claims a private review queue");
+// The submission is a three-step page of its own: the URL, then the profile,
+// then the optional badge, and the last step submits it. The badge it offers is
+// an iframe pointing at the site's own badge route, so the card is real.
+const wizardSource = fs.readFileSync("components/submit-wizard.tsx", "utf8");
+assert.ok(wizardSource.includes('["The URL", "The profile", "The badge"]'), "The submission page asks for the URL, the profile, then the badge");
+assert.ok(wizardSource.includes("/request-url"), "The wizard submits to the Worker's URL route");
+assert.ok(wizardSource.includes('<iframe src="https://base31.org/badge"'), "The badge option hands out an iframe for the site's own page");
+assert.ok(fs.existsSync("app/badge/route.ts"), "The badge's iframe has a route to load");
+assert.ok(fs.existsSync("app/submit/page.tsx") && !fs.existsSync("components/url-request.tsx"), "The submission lives on its own page, not in the landing page's form");
 assert.ok(!fs.readFileSync("app/directory.css", "utf8").includes(".url-submission-note"), "The removed note's style rule is gone too");
 
 // The confirm-to-close leave warning is gone; the two quiet behaviors stay.

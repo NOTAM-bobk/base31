@@ -194,7 +194,7 @@ export default function QualityReportPage() {
         </ul>
         <p className="quality-foot">
           Spotted a link that no longer works, or a description that has gone stale?{" "}
-          <Link href="/#request-url">Send it in</Link> or <Link href="/#bug-report">report it</Link> — the reports are
+          <Link href="/submit">Send it in</Link> or <Link href="/#bug-report">report it</Link> — the reports are
           what the next review round works from.
         </p>
       </section>

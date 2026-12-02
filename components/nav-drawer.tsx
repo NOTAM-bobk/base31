@@ -30,12 +30,10 @@ const RESULT_LIMIT = 6;
  * The mobile navigation drawer: the panel that slides in from the right edge
  * when the header's nav button is tapped.
  *
- * It is the phone's replacement for a menu bar — a search field, the
- * "Explore:" list of directory categories, and a shorter row of the site's
- * other pages. Every category is a plain link to `/explore#<section>`, so
- * tapping one loads the directory page and the browser scrolls to that
- * section on its own; nothing here needs JavaScript to route, and the browser's
- * own back button works.
+ * It is the phone's replacement for a menu bar — a search field and a short
+ * list of the site's own pages, with the submission at the foot of it. Every
+ * row is a plain link, so nothing here needs JavaScript to route and the
+ * browser's own back button works.
  *
  * The search is a plain `GET` form to `/explore`, so it still works before
  * hydration and still produces a shareable `/explore?q=…` URL — submitting it
@@ -54,8 +52,8 @@ const RESULT_LIMIT = 6;
  * is trapped inside while it is open (see `lib/dialog-focus.ts`), and the page
  * behind it is locked from scrolling.
  *
- * The two lists are held open by default and each carries its own text control
- * ("Close"/"Open"), so a visitor can fold a group away instead of scrolling
+ * The pages list is held open by default and carries its own text control
+ * ("Close"/"Open"), so a visitor can fold it away instead of scrolling
  * past it — which is what a phone's short viewport usually wants.
  *
  * It is rendered at every width but only ever opened from the header button,
@@ -65,13 +63,11 @@ const RESULT_LIMIT = 6;
 export default function NavDrawer({
   open,
   onClose,
-  categories,
   more,
   searchIndex = [],
 }: {
   open: boolean;
   onClose: () => void;
-  categories: DrawerLink[];
   more: DrawerLink[];
   /** Every pick the panel's search can answer with. Omitted = links only. */
   searchIndex?: DrawerSearchItem[];
@@ -85,8 +81,7 @@ export default function NavDrawer({
   // text to /explore as a normal form, so this is an enhancement, not a
   // replacement.
   const [query, setQuery] = useState("");
-  // Both lists start open; "Close" folds one away.
-  const [exploreOpen, setExploreOpen] = useState(true);
+  // The pages list starts open; "Close" folds it away.
   const [moreOpen, setMoreOpen] = useState(true);
 
   // Every open starts fresh: an empty field (so the last search is not
@@ -95,7 +90,6 @@ export default function NavDrawer({
   useEffect(() => {
     if (!open) return;
     setQuery("");
-    setExploreOpen(true);
     setMoreOpen(true);
     searchRef.current?.focus();
   }, [open]);
@@ -138,7 +132,6 @@ export default function NavDrawer({
       .map((ranked) => ranked.item);
   }, [searchIndex, trimmed]);
 
-  const toggleExplore = useCallback(() => setExploreOpen((value) => !value), []);
   const toggleMore = useCallback(() => setMoreOpen((value) => !value), []);
 
   return (
@@ -217,26 +210,6 @@ export default function NavDrawer({
               stays the short list of things a thumb can reach. */}
           {trimmed ? null : (
             <>
-              <div className="nav-drawer-group">
-                <button
-                  type="button"
-                  className="nav-drawer-group-toggle"
-                  aria-expanded={exploreOpen}
-                  aria-controls="nav-drawer-explore"
-                  onClick={toggleExplore}
-                >
-                  <span className="eyebrow mono">Explore:</span>
-                  <span className="nav-drawer-group-action mono">{exploreOpen ? "Close" : "Open"}</span>
-                </button>
-              </div>
-              <nav id="nav-drawer-explore" className="nav-drawer-links" aria-label="Directory categories" hidden={!exploreOpen}>
-                {categories.map((link) => (
-                  <a key={link.href} href={link.href} onClick={onClose}>
-                    <span>{link.label}</span>
-                    {link.meta ? <span className="nav-drawer-meta mono" aria-hidden="true">{link.meta}</span> : null}
-                  </a>
-                ))}
-              </nav>
 
               <div className="nav-drawer-group">
                 <button

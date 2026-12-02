@@ -144,7 +144,7 @@ export default function RecentlyAddedPage() {
       <section className="recent-community" aria-labelledby="recent-community-heading">
         <h2 id="recent-community-heading" className="recent-heading mono">Community uploads</h2>
         <p className="recent-community-lede">
-          Sites visitors have published through <Link href="/#request-url">the submission form</Link>. They arrive on
+          Sites visitors have published through <Link href="/submit">the submission form</Link>. They arrive on
           the Worker rather than in the repository, so this list is read live.
         </p>
         <CommunitySites limit={12} />

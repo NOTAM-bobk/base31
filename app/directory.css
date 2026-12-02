@@ -610,17 +610,6 @@ html[data-theme="light"] .explore-cta::after { opacity: 0.4; }
   /* The collections, behind their own heading. Open by default — a visitor who
      is here to browse wants the lists — but foldable, for the visitor who came
      for one page and does not want twenty rows in the way. */
-  .side-rail-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .side-rail-group-head {
-    display: flex; width: 100%; align-items: center; justify-content: space-between;
-    padding: 2px 10px 8px; border: 0; background: none;
-    color: var(--subtle); font: inherit; font-size: 10px; letter-spacing: 0.12em;
-    text-transform: uppercase; cursor: pointer;
-    transition: color 150ms ease;
-  }
-  .side-rail-group-head:hover { color: var(--text-strong); }
-  .side-rail-chevron { font-size: 12px; line-height: 1; transition: transform 180ms ease; }
-  .side-rail-chevron.is-open { transform: rotate(180deg); }
 
   /* The one thing the rail asks for, at its foot: `margin-top: auto` holds it
      against the bottom of the column however long the lists above it grow. */
@@ -1068,3 +1057,61 @@ html[data-theme="light"] .top-ten-rank { -webkit-text-stroke-color: color-mix(in
   .submission-row { flex-wrap: wrap; }
   .submission-vote { width: 100%; margin-left: 0; flex-direction: row; align-items: center; justify-content: space-between; }
 }
+
+/* The submission wizard: /submit is a small page of its own, three steps and
+   one action. It reuses the inner-page column (`.privacy-page`) so the page
+   reads like the other prose pages, and only the wizard's own pieces are
+   styled here. */
+.submit-page .privacy-copy { max-width: 100%; }
+.submit-wizard { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+.submit-progress {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 0 4px;
+  border-bottom: 1px solid var(--line); list-style: none;
+}
+.submit-step {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 0;
+  color: var(--muted); font-size: 12px; letter-spacing: .01em;
+}
+.submit-step.is-current { color: var(--text-strong); font-weight: 600; }
+.submit-step.is-done { color: var(--text); }
+.submit-step-number {
+  display: inline-grid; width: 20px; height: 20px; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; font-size: 10px;
+}
+.submit-step.is-current .submit-step-number { border-color: var(--live); color: var(--live); }
+.submit-step.is-done .submit-step-number { border-color: var(--line-strong); color: var(--text); }
+.submit-field { display: flex; flex-direction: column; gap: 6px; }
+.submit-field label { color: var(--text-strong); font-size: 13px; font-weight: 600; }
+.submit-field label span { color: var(--muted); font-weight: 400; }
+.submit-field input[type="url"],
+.submit-field input[type="email"],
+.submit-field input[type="text"],
+.submit-field input:not([type]),
+.submit-field textarea {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--input-bg); color: var(--text); font: inherit; font-size: 14px;
+}
+.submit-field input:focus-visible,
+.submit-field textarea:focus-visible { border-color: var(--live); outline: 2px solid var(--ring-tail); outline-offset: 1px; }
+.submit-field textarea { resize: vertical; min-height: 84px; }
+.submit-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.submit-toggle { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.submit-toggle input { width: 16px; height: 16px; accent-color: var(--live); }
+.submit-snippet {
+  margin: 4px 0 0; padding: 12px; overflow-x: auto; border: 1px dashed var(--line-strong);
+  border-radius: 9px; background: var(--subtle); color: var(--text); font-size: 12px; white-space: pre;
+}
+.submit-copy {
+  align-self: flex-start; padding: 7px 11px; border: 1px solid var(--line-strong);
+  border-radius: 7px; background: transparent; color: var(--text); font-size: 11px; cursor: pointer;
+}
+.submit-copy:hover { border-color: var(--live); color: var(--live); }
+.submit-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.submit-back { color: var(--muted); font-size: 12px; text-decoration: none; }
+.submit-back:hover { color: var(--text-strong); }
+.submit-back.mono { letter-spacing: .04em; }
+.submit-success { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.submit-success h2 { margin: 0; }
+.submit-badge { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.submit-home-link { color: var(--text); font-size: 12px; text-decoration: none; }
+.submit-home-link:hover { color: var(--live); }

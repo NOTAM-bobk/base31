@@ -14,6 +14,7 @@ function mount(file, props, globals = {}, imports = {}) {
     },
     useRef(initial) { const index = cursor++; return slots[index] ??= { current: initial }; },
     useCallback(fn) { cursor++; return fn; },
+    memo(component) { return component; },
     useEffect(fn) { cursor++; effects.push(fn); },
   };
   const jsx = (type, props) => ({ type, props });
@@ -88,7 +89,7 @@ const board = mount('components/discussion-board.tsx', {}, {
 }, { '@/lib/haptics': { tick() {} }, '@/lib/discussion-avatar': { discussionAvatarUrl: () => '' }, '@/lib/counter-proxy': { COUNTER_PROXY: '/api/counter' } });
 board.render();
 board.effects().forEach(cleanup => cleanup());
-assert.deepEqual(intervals, [60000], 'The board polls exactly once per minute');
+assert.deepEqual(intervals.sort((a, b) => a - b), [30000, 60000], 'Relative timestamps refresh every 30 seconds; messages poll once per minute');
 
 const detail = fs.readFileSync('app/sites/[slug]/page.tsx', 'utf8');
 for (const token of ['site-detail-layout', 'site-detail-sidebar', 'site-detail-facts', '<figcaption', 'On this page']) assert.ok(detail.includes(token));
@@ -159,6 +160,7 @@ function themeHarness({ stored = null, light = true } = {}) {
     useState(initial) { const i = cursor++; if (!(i in slots)) slots[i] = typeof initial === 'function' ? initial() : initial; return [slots[i], value => { slots[i] = typeof value === 'function' ? value(slots[i]) : value; }]; },
     useRef(initial) { const i = cursor++; return refs[i] ??= { current: initial }; },
     useCallback(fn) { cursor++; return fn; },
+    memo(component) { return component; },
     // The deps array matters here: React runs a `[]` effect once, and the
     // resolve effect would otherwise put the device's answer back every pass,
     // hiding whatever the toggle did.

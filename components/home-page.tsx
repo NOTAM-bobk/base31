@@ -46,6 +46,7 @@ import BestMatches from "@/components/best-matches";
 import { directorySections, sectionsWithMatches } from "@/lib/sections";
 import { compareVotes } from "@/lib/vote-ranking";
 import { COUNTER_PROXY } from "@/lib/counter-proxy";
+import { proxiedIconUrl } from "@/lib/icon-proxy";
 
 type Site = { name: string; subdomain: string; url: string; tags?: string[]; description?: string; show?: boolean; community?: boolean; createdAt?: number; icon?: string; lastChecked?: string; addedAt?: string };
 
@@ -184,13 +185,14 @@ const hashKey = (value: string) => {
 // upload asks its own origin for `/favicon.ico`. Both fall back to the
 // generated tile if the image is missing or blocked.
 const siteFavicon = (site: Site) => {
-  if (site.icon) return site.icon;
-  if (site.community) {
-    try {
-      return `${new URL(site.url).origin}/favicon.ico`;
-    } catch {
-      return null;
+  if (site.icon) {
+    if (site.icon.startsWith("http://") || site.icon.startsWith("https://")) {
+      return proxiedIconUrl(site.icon, 48);
     }
+    return site.icon;
+  }
+  if (site.community) {
+    return proxiedIconUrl(site.url, 48);
   }
   return `/site-icons/${site.subdomain}.svg`;
 };

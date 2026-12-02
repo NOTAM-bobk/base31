@@ -8,6 +8,7 @@ export type Submission = {
   url: string;
   tags: string[];
   addedAt?: string;
+  createdAt?: number;
 };
 
 /** The addresses compare without a trailing slash or a fragment, so the same
@@ -49,6 +50,7 @@ const asSubmission = (value: Partial<Submission> | null | undefined): Submission
       ? value.tags.filter((tag): tag is string => typeof tag === "string").slice(0, 8)
       : [],
     ...(typeof value.addedAt === "string" ? { addedAt: value.addedAt } : {}),
+    ...(typeof value.createdAt === "number" ? { createdAt: value.createdAt } : {}),
   };
 };
 
@@ -68,15 +70,22 @@ export const seededSubmissions: Submission[] = (Array.isArray(seeded) ? seeded :
  */
 export const mergeSubmissions = (...groups: Submission[][]): Submission[] => {
   const merged: Submission[] = [];
-  const seen = new Set<string>();
+  const map = new Map<string, Submission>();
+
   for (const group of [seededSubmissions, ...groups]) {
     for (const raw of group) {
       const entry = asSubmission(raw);
       if (!entry) continue;
       const key = normalizedSubmissionUrl(entry.url);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      merged.push(entry);
+      const existing = map.get(key);
+      if (!existing) {
+        map.set(key, entry);
+        merged.push(entry);
+      } else {
+        // If existing is missing addedAt or createdAt, enhance it from the incoming record
+        if (!existing.addedAt && entry.addedAt) existing.addedAt = entry.addedAt;
+        if (!existing.createdAt && entry.createdAt) existing.createdAt = entry.createdAt;
+      }
     }
   }
   return merged;

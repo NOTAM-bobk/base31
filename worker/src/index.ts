@@ -157,10 +157,10 @@ type BugReport = {
   createdAt: number;
 };
 
-const json = (body: unknown, status = 200): Response =>
+const json = (body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS, "Cache-Control": "no-store" },
+    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS, "Cache-Control": "no-store", ...extraHeaders },
   });
 
 const notFound = () => new Response("Not found", { status: 404, headers: CORS_HEADERS });
@@ -1017,17 +1017,21 @@ const handleUrlRequest = async (request: Request, env: Env, context: WorkerConte
 const handleSubmissions = async (env: Env): Promise<Response> => {
   try {
     const submissions = await listPrefixRecords<UrlRequest>(env, REQUEST_PREFIX);
-    return json({
-      submissions: submissions
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .map((submission) => ({
-          id: submission.id,
-          name: submission.title,
-          url: submission.url,
-          tags: Array.isArray(submission.tags) ? submission.tags : [],
-          createdAt: submission.createdAt,
-        })),
-    });
+    return json(
+      {
+        submissions: submissions
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .map((submission) => ({
+            id: submission.id,
+            name: submission.title,
+            url: submission.url,
+            tags: Array.isArray(submission.tags) ? submission.tags : [],
+            createdAt: submission.createdAt,
+          })),
+      },
+      200,
+      { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" }
+    );
   } catch {
     return json({ error: "Submissions temporarily unavailable" }, 503);
   }

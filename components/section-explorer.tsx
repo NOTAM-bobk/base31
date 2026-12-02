@@ -9,6 +9,7 @@ import { compareVotes } from "@/lib/vote-ranking";
 import SiteVotes, { useSiteVotes } from "@/components/site-votes";
 import Freshness from "@/components/freshness";
 import { tick } from "@/lib/haptics";
+import { proxiedIconUrl } from "@/lib/icon-proxy";
 import type { SectionDef } from "@/lib/sections";
 
 // One directory section on a page of its own.
@@ -137,7 +138,7 @@ export default function SectionExplorer({ section }: { section: SectionDef }) {
                       {/* eslint-disable-next-line @next/next/no-img-element -- tiny
                           16px favicons, sized explicitly, no optimization needed */}
                       <img
-                        src={`https://www.google.com/s2/favicons?domain=${new URL(item.url).hostname}&sz=32`}
+                        src={proxiedIconUrl(item.url, 32)}
                         alt=""
                         width={16}
                         height={16}

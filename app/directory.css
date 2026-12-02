@@ -185,6 +185,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .discussion-message strong { font-size: 13px; color: var(--text-strong); overflow-wrap: anywhere; }
 .discussion-message time { font-size: 10px; color: var(--subtle); }
 .discussion-message p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); line-height: 1.7; font-size: 13px; margin: 6px 0 0; max-width: 66ch; }
+.discussion-url-link { color: var(--accent-sky); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; transition: color 0.15s ease; }
+.discussion-url-link:hover { color: var(--text-strong); }
 .discussion-message.is-removed p { font-style: italic; color: var(--muted); }
 .discussion-replies { margin: 12px 0 0 44px; padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--accent-amber) 38%, var(--line)); display: grid; gap: 14px; }
 .discussion-replies .discussion-avatar { width: 26px; height: 26px; border-radius: 9px; }
@@ -1115,3 +1117,119 @@ html[data-theme="light"] .top-ten-rank { -webkit-text-stroke-color: color-mix(in
 .submit-badge { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 .submit-home-link { color: var(--text); font-size: 12px; text-decoration: none; }
 .submit-home-link:hover { color: var(--live); }
+
+/* Week switcher: 7-day reset & week navigation */
+.week-switcher-band {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.week-switcher-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.week-switcher-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.week-nav-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-hover, rgba(127, 127, 127, 0.1));
+  color: var(--text-strong);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.week-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-amber);
+  background: color-mix(in srgb, var(--accent-amber) 15%, transparent);
+}
+.week-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.week-switcher-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.week-current-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-amber) 18%, var(--surface));
+  color: var(--accent-amber);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.week-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.week-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.week-tab:hover {
+  color: var(--text-strong);
+  border-color: var(--line-strong);
+}
+.week-tab.is-active {
+  background: color-mix(in srgb, var(--accent-amber) 15%, var(--surface));
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+.week-tab-count {
+  opacity: 0.75;
+  font-size: 10px;
+}
+.submission-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.submission-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.week-empty-action {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-amber);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-amber);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.week-empty-action:hover {
+  background: color-mix(in srgb, var(--accent-amber) 15%, transparent);
+}

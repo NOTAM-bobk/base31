@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import referrals from "@/config/referrals.json";
 import { tick } from "@/lib/haptics";
+import { proxiedIconUrl } from "@/lib/icon-proxy";
 
 type Referral = {
   name: string;
@@ -33,13 +34,7 @@ const hostOf = (url: string) => {
 // clicked, exactly as before.
 const shotSrc = (referral: Referral) =>
   referral.image || `https://s0.wp.com/mshots/v1/${encodeURIComponent(referral.url)}?w=640&h=400`;
-const faviconSrc = (referral: Referral) => {
-  try {
-    return `${new URL(referral.url).origin}/favicon.ico`;
-  } catch {
-    return "";
-  }
-};
+const faviconSrc = (referral: Referral) => proxiedIconUrl(referral.url, 48);
 
 function ReferralShot({ referral }: { referral: Referral }) {
   const [stage, setStage] = useState<"shot" | "favicon" | "letter">("shot");

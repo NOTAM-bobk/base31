@@ -39,13 +39,21 @@ const forward = async (request: NextRequest, { params }: { params: { path?: stri
   const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
 
   try {
-    const upstream = await fetch(target, { method: request.method, headers, body, cache: "no-store" });
+    const cacheSubmissions = request.method === "GET" && path[0] === "submissions";
+    const upstream = await fetch(target, {
+      method: request.method,
+      headers,
+      body,
+      ...(cacheSubmissions ? { next: { revalidate: 60 } } : { cache: "no-store" as const }),
+    });
     const payload = await upstream.text();
     return new NextResponse(payload, {
       status: upstream.status,
       headers: {
         "Content-Type": upstream.headers.get("content-type") || "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
+        "Cache-Control": cacheSubmissions && upstream.ok
+          ? "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+          : "no-store",
       },
     });
   } catch {

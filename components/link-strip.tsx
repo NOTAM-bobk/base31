@@ -7,6 +7,7 @@ import { detailPath, externalVoteKey } from "@/lib/directory";
 import Freshness from "@/components/freshness";
 import { compareVotes } from "@/lib/vote-ranking";
 import SiteVotes, { useSiteVotes } from "@/components/site-votes";
+import { proxiedIconUrl } from "@/lib/icon-proxy";
 
 export type LinkStripItem = { name: string; url: string; tags: string[]; description: string; category?: string; addedAt?: string; lastChecked?: string };
 
@@ -209,7 +210,7 @@ export default function LinkStrip({ id, items, search, copy, query = "", categor
                 <span className="cool-favicon" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiny
                       16px favicons, sized explicitly, no optimization needed */}
-                  <img src={`https://www.google.com/s2/favicons?domain=${new URL(site.url).hostname}&sz=32`} alt="" width={16} height={16} loading="lazy" />
+                  <img src={proxiedIconUrl(site.url, 32)} alt="" width={16} height={16} loading="lazy" />
                 </span>
                 <span className="cool-name">{site.name}</span>
                 <span className="cool-arrow mono" aria-hidden="true">↗</span>

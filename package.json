@@ -16,8 +16,9 @@
     "validate:content": "node scripts/validate-content.mjs",
     "check:mail": "node scripts/check-mail-dns.mjs",
     "check:domain": "node scripts/check-domain.mjs",
-    "check": "npm run validate:content && npm run test:directory && npm run test:ui && npm run test:discussion && npm run test:subscriptions && npm run test:wordoftheday && npm run typecheck",
-    "deploy:worker": "cd worker && npx wrangler deploy"
+    "check": "npm run validate:content && npm run test:directory && npm run test:ui && npm run test:discussion && npm run test:subscriptions && npm run test:submission-weeks && npm run test:wordoftheday && npm run typecheck",
+    "deploy:worker": "cd worker && npx wrangler deploy",
+    "test:submission-weeks": "node scripts/test-submission-weeks.mjs"
   },
   "dependencies": {
     "@block65/webcrypto-web-push": "^1.0.2",

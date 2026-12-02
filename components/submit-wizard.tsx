@@ -51,6 +51,7 @@ export default function SubmitWizard() {
     }
   })();
   const nameOk = name.trim().length > 0;
+  const tagsOk = tags.split(",").map((tag) => tag.trim()).filter(Boolean).length > 0;
 
   const goTo = (next: Step) => {
     tick(10);
@@ -73,6 +74,10 @@ export default function SubmitWizard() {
         setError("Give the site a name, so the list can show it.");
         return;
       }
+      if (!tagsOk) {
+        setError("Add at least one tag, so the link can be categorized.");
+        return;
+      }
       goTo(3);
     }
   };
@@ -80,8 +85,8 @@ export default function SubmitWizard() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy) return;
-    if (!urlOk || !nameOk) {
-      setError("The URL and the site's name are both needed.");
+    if (!urlOk || !nameOk || !tagsOk) {
+      setError("The URL, the site's name and at least one tag are all needed.");
       return;
     }
     setBusy(true);
@@ -202,7 +207,7 @@ export default function SubmitWizard() {
             />
           </div>
           <div className="submit-field">
-            <label htmlFor="submit-tags">Tags <span>(optional, comma separated)</span></label>
+            <label htmlFor="submit-tags">Tags <span>(required, comma separated)</span></label>
             <input
               id="submit-tags"
               name="tags"

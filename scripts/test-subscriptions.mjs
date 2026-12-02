@@ -95,7 +95,7 @@ assert.equal((await signup("second@example.com")).status, 201);
 assert.equal(JSON.parse(await env.VIEW_COUNTER.get(records[0][0])).verified, true);
 const suggest = (body, ip) => call("/request-url", { method: "POST", headers: { "CF-Connecting-IP": ip }, body: JSON.stringify(body) });
 assert.equal((await suggest({ url: "javascript:alert(1)", title: "bad" }, "1")).status, 400);
-assert.equal((await suggest({ url: "https://spriteframe.com/png-to-sprite-sheet", title: "SpriteFrame", note: "Useful sprites" }, "2")).status, 201);
+assert.equal((await suggest({ url: "https://spriteframe.com/png-to-sprite-sheet", title: "SpriteFrame", note: "Useful sprites", tags: ["utility"] }, "2")).status, 201);
 page = await (await call("/admin/data", auth)).json();
 assert.equal(page.requests[0].title, "SpriteFrame");
 assert.equal(page.requests[0].url, "https://spriteframe.com/png-to-sprite-sheet");

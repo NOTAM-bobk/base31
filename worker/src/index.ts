@@ -994,6 +994,7 @@ const handleUrlRequest = async (request: Request, env: Env, context: WorkerConte
         .filter(Boolean)
         .slice(0, 6)
     : [];
+  if (tags.length === 0) return json({ error: "Add at least one tag." }, 400);
   const email = payload.email == null || payload.email === "" ? undefined : payload.email;
   if (email !== undefined && !validEmail(email)) return json({ error: "Enter a valid email address." }, 400);
   const id = `${Date.now().toString(36)}-${randomToken().slice(0, 12)}`;

@@ -1225,7 +1225,9 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
 
       <main className="home-main">
         <section className="intro" aria-labelledby="page-title">
-          <p className="eyebrow mono">{isExplore ? "the directory" : "the real web directory"}</p>
+          {!isExplore && (
+            <>
+          <p className="eyebrow mono">the real web directory</p>
           {/* One line, three words: the title is a single phrase now, so it
               needs no per-line spaces to read correctly when flattened to
               text (search snippets, screen readers). It is rendered word by
@@ -1233,12 +1235,10 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
               can still wrap the line — which is what lets the headline rise
               into place on load. The negation in the middle wears the accent
               (see `.h1-word.is-not` in app/late.css). */}
-          <h1 id="page-title">{heroHeading(isExplore ? "Explore the directory" : dict.heroTitle)}</h1>
-          <p className="subtitle">
-            {isExplore
-              ? "Every site, tool, API and app base31 has picked, in one list. Search it, filter it by tag, or start at the top and keep scrolling."
-              : dict.subtitle}
-          </p>
+          <h1 id="page-title">{heroHeading(dict.heroTitle)}</h1>
+          <p className="subtitle">{dict.subtitle}</p>
+            </>
+          )}
           {!isExplore && (
             <>
               {/* One figure: the sites the directory links to, and the number of
@@ -1345,6 +1345,10 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
           </>}
 
           {isExplore && <>
+          {/* Every submitted URL, ranked by votes, with auto-created tag
+              categories from their tags. */}
+          <SubmissionList query={query} activeTag={activeTag} onTagChange={setActiveTag} showFilters />
+
           {/* The answer first: the closest matches from every collection in one
               block, above the sections that hold them. It renders nothing at
               all while there is no query, and nothing when nothing matched. */}
@@ -1794,8 +1798,7 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
         </div>
         <div className="site-footer-inner mono">
           <span>
-            Copyright © 2026 base31.org · built by Sawyer Schulz · sparkle gif from{" "}
-            <a href="https://www.glitter-graphics.com" target="_blank" rel="noreferrer">glitter-graphics.com</a>
+            Copyright © 2026 base31.org · built by Sawyer Schulz
           </span>
           {/* The two controls that are not links to somewhere: the cookie
               choice and the way back to the top. Everything else the footer

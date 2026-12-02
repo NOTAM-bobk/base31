@@ -42,6 +42,7 @@ export default function SiteHeader({
             without a motor and for anyone who prefers reduced motion. */}
         <nav className="site-nav" aria-label="Main navigation">
           <a href="/explore" onClick={() => tick(12)}>Explore</a>
+          <a href="/submit" onClick={() => tick(12)}>Submit a URL</a>
           <a href="/blog" onClick={() => tick(12)}>Blog</a>
         </nav>
         <div className="header-actions">

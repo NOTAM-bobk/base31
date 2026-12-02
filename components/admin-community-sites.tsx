@@ -148,6 +148,9 @@ export default function AdminCommunitySites() {
         <p className="admin-empty" role="status">Sign in to load the inbox. While you are signed out no counts or entries are shown, so the page never displays the last loaded numbers.</p>
       ) : (
         <>
+          <section className="admin-section" id="premium"><div className="admin-section-head"><h2>Premium spots</h2><span className="mono">0 / 3</span></div>
+            <p className="admin-empty">No premium spots set yet. Up to three submitted URLs can be pinned to the top of the list.</p>
+          </section>
           <section className="admin-section" id="dmca"><div className="admin-section-head"><h2>DMCA takedown requests</h2><span className="mono">{dmca.length}</span></div>
             {dmca.length === 0 ? <p className="admin-empty">No takedown requests.</p> : dmca.map((item) => (
               <article className="admin-site" key={item.id}><div><h3>{item.name}{item.organization ? ` · ${item.organization}` : ""}</h3><p><strong>Remove:</strong> <a href={item.infringingUrl} target="_blank" rel="noreferrer">{item.infringingUrl}</a></p><p><strong>Original work:</strong> {item.originalWork}</p>{item.details && <p>{item.details}</p>}<p className="mono"><a href={`mailto:${item.email}`}>{item.email}</a> · signed &ldquo;{item.signature}&rdquo; · {new Date(item.createdAt).toLocaleString()}</p></div><button type="button" className="admin-remove" disabled={busy} onClick={() => void resolveDmca(item)}>Resolve</button></article>

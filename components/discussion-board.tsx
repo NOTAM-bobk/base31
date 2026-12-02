@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent, ReactNode } from "react";
 import { discussionAvatarUrl } from "@/lib/discussion-avatar";
 import { tick } from "@/lib/haptics";
@@ -274,7 +274,7 @@ export default function DiscussionBoard() {
     try {
       setName(localStorage.getItem("base31-discussion-name")?.slice(0, 32) || "");
       const draft = sessionStorage.getItem("base31-discussion-draft-body");
-      if (draft && !body) setBody(draft);
+      if (draft) setBody((currentBody) => currentBody || draft);
     } catch {}
   }, []);
 

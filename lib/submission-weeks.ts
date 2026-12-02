@@ -89,13 +89,13 @@ export function buildSubmissionWeeks(
     const rangeStr = `${formatDateShort(startDate)} – ${formatDateShort(endDate, true)}`;
     const shortRange = `${formatDateShort(startDate)}–${formatDateShort(endDate)}`;
 
-    let label = isCurrent
+    const label = isCurrent
       ? `Current Week (${rangeStr})`
       : isPrevious
       ? `Past Week (${rangeStr})`
       : `Week of ${rangeStr}`;
 
-    let shortLabel = isCurrent ? "This Week" : isPrevious ? "Last Week" : shortRange;
+    const shortLabel = isCurrent ? "This Week" : isPrevious ? "Last Week" : shortRange;
 
     weeks.push({
       id: isCurrent ? "current" : `week-${i}`,

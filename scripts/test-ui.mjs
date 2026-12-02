@@ -85,7 +85,7 @@ const board = mount('components/discussion-board.tsx', {}, {
   window: { setInterval: (fn, ms) => { intervals.push(ms); return 1; }, clearInterval() {}, clearTimeout() {} },
   document: { hidden: true, addEventListener() {}, removeEventListener() {} },
   localStorage: { getItem: () => null, setItem() {} },
-}, { '@/lib/haptics': { tick() {} }, '@/lib/discussion-avatar': { discussionAvatarUrl: () => '' } });
+}, { '@/lib/haptics': { tick() {} }, '@/lib/discussion-avatar': { discussionAvatarUrl: () => '' }, '@/lib/counter-proxy': { COUNTER_PROXY: '/api/counter' } });
 board.render();
 board.effects().forEach(cleanup => cleanup());
 assert.deepEqual(intervals, [60000], 'The board polls exactly once per minute');

@@ -1046,11 +1046,11 @@ html[data-theme="light"] .top-ten-rank { -webkit-text-stroke-color: color-mix(in
 }
 .submission-rank { flex: none; width: 1.6em; font-size: 12px; color: var(--muted, #8b93a1); }
 .submission-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-.submission-name { font-weight: 700; color: var(--link, #3b82f6); text-decoration: none; }
+.submission-name { font-weight: 700; color: var(--link, #3b82f6); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; max-width: 100%; }
 .submission-name:hover, .submission-name:focus-visible { text-decoration: underline; }
 .submission-link { font-size: 11px; color: var(--muted, #8b93a1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .submission-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.submission-vote { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.submission-vote { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 72px; }
 .submission-total { font-size: 11px; color: var(--muted, #8b93a1); }
 .submission-empty { margin: 18px 0 0; color: var(--muted, #8b93a1); }
 @media (max-width: 640px) {

@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { discussionAvatarUrl } from "@/lib/discussion-avatar";
 import { tick } from "@/lib/haptics";
+import { COUNTER_PROXY } from "@/lib/counter-proxy";
 
 type Message = { id: number; rootId: number | null; replyTo: number | null; name: string; body: string; createdAt: number; removed: number };
 type Thread = Message & { replies: Message[] };
 type Page = { threads: Thread[]; nextCursor: number | null };
-const workerUrl = (process.env.NEXT_PUBLIC_COUNTER_URL || "https://base31-directory-counter.sawyerbobk563.workers.dev").replace(/\/$/, "");
+const workerUrl = COUNTER_PROXY;
 /** Replies a thread shows before it folds the rest behind one line. */
 const REPLY_PREVIEW = 2;
 

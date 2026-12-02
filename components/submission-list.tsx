@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import SiteVotes, { useSiteVotes } from "@/components/site-votes";
+import { useSiteVotes } from "@/components/site-votes";
 import { mergeSubmissions, submissionVoteKey, type Submission } from "@/lib/submissions";
 import { compareVotes, totalVotes } from "@/lib/vote-ranking";
 import { tagTone } from "@/lib/directory";
@@ -102,7 +102,16 @@ export default function SubmissionList() {
                   )}
                 </div>
                 <div className="submission-vote">
-                  <SiteVotes voteKey={key} name={entry.name} state={votes} />
+                  <button
+                    type="button"
+                    className={`external-vote${votes.choices[key] === 1 ? " is-active" : ""}`}
+                    disabled={votes.pending[key]}
+                    aria-pressed={votes.choices[key] === 1}
+                    aria-label={`Vote up ${entry.name}`}
+                    onClick={() => void votes.vote(key, 1)}
+                  >
+                    <span aria-hidden="true">↑</span> {votes.totals[key]?.up ?? "—"}
+                  </button>
                   <span className="submission-total mono">{totalVotes(votes.totals[key])} votes</span>
                 </div>
               </li>

@@ -498,8 +498,7 @@ assert.ok(submissionList.includes("/submissions"), "The list reads the Worker's 
 const counterRoute = fs.readFileSync("app/api/counter/[...path]/route.ts", "utf8");
 assert.ok(!submissionList.includes("base31-directory-counter."), "The submissions list calls this site's own origin, not the Worker host");
 assert.ok(submissionList.includes("COUNTER_PROXY"), "The submissions list reads through the same-origin proxy");
-assert.ok(counterRoute.includes('new Set(["submissions", "votes", "vote", "fire"])'), "The proxy forwards the list and the vote routes");
-assert.ok(!counterRoute.includes("request-url"), "The proxy is not a general pass-through to the Worker's write routes");
+assert.ok(counterRoute.includes('new Set(["submissions", "votes", "vote", "fire", "discussion", "request-url"])'), "The proxy forwards the list, the vote, the chat and the submission routes");
 assert.ok(!fs.readFileSync("components/site-votes.tsx", "utf8").includes("base31-directory-counter."), "Voting goes through this site's own origin too");
 assert.ok(workerSource.includes('url.pathname === "/submissions"'), "The Worker publishes a /submissions route");
 assert.ok(workerSource.includes("commitSubmissionToRepo(env, record)"), "A submission commits itself to the repository, which redeploys the site");
@@ -555,14 +554,13 @@ for (const section of sections.directorySections) {
 // The prose half of the landing page, in order: About, then Support directly
 // under it, then the board, the FAQ and the countdown that closes it out.
 const aboutAt = home.indexOf("<AboutSection />");
-const supportAt = home.indexOf("<SupportSection />");
 const boardAt = home.indexOf("<DiscussionBoard />");
 const faqAt = home.indexOf("<Faq />");
 const clockAt = home.indexOf("<LaunchClock />");
 const subscribeAt = home.indexOf("<DirectoryNotifications />");
 assert.ok(
-  aboutAt >= 0 && aboutAt < supportAt && supportAt < boardAt && boardAt < faqAt && faqAt < clockAt && clockAt < subscribeAt,
-  "The landing page runs About, Support, the board, the FAQ and the countdown, in that order",
+  aboutAt >= 0 && aboutAt < boardAt && boardAt < faqAt && faqAt < clockAt && clockAt < subscribeAt,
+  "The landing page runs About, the board, the FAQ and the countdown, in that order",
 );
 
 // The top ten is built from the shared vote totals every card already reads, and

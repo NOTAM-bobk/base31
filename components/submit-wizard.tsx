@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { tick } from "@/lib/haptics";
+import { COUNTER_PROXY } from "@/lib/counter-proxy";
 
-const counterUrl = (process.env.NEXT_PUBLIC_COUNTER_URL || "https://base31-directory-counter.sawyerbobk563.workers.dev").replace(/\/$/, "");
+const counterUrl = COUNTER_PROXY;
 
 /**
  * The "Launched on base31.org" badge a submitter can put on their own site.

@@ -8,7 +8,7 @@ import sites from "@/config/sites.json";
 import pkg from "@/package.json";
 import AboutSection from "@/components/about-section";
 import DiscussionBoard from "@/components/discussion-board";
-import SupportSection from "@/components/support-section";
+
 import { SITE_GLYPHS } from "@/components/site-glyphs";
 import Cursor from "@/components/cursor";
 import Faq from "@/components/faq";
@@ -40,6 +40,7 @@ import { tagCount } from "@/lib/tags";
 import { recentlyAdded } from "@/lib/recently-added";
 import { matchesQuery } from "@/lib/search";
 import SubmissionList from "@/components/submission-list";
+import { seededSubmissions } from "@/lib/submissions";
 import { FireButton } from "@/components/site-votes";
 import BestMatches from "@/components/best-matches";
 import { directorySections, sectionsWithMatches } from "@/lib/sections";
@@ -933,7 +934,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     // The support hub sits directly under About now, so the rail walks them in
     // that order too — the rail is a readout of the page, not a menu of its own.
     { id: "about", label: "About" },
-    { id: "support", label: "Support" },
     { id: "discussion", label: "Community" },
     { id: "faq-heading", label: "FAQ" },
     { id: "updates", label: "Updates" },
@@ -1245,7 +1245,7 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
                   collections they are filed under. The read count moved to
                   /stats with the rest of the numbers about the site itself. */}
               <HeroStats
-                sites={new Set([...directoryEntries, ...allSites].map((site) => site.url.replace(/\/$/, ""))).size}
+                sites={new Set([...directoryEntries, ...allSites, ...seededSubmissions].map((site) => site.url.replace(/\/$/, ""))).size}
                 categories={directorySections.length}
               />
               {/* The landing page's one job is to get people into the list, so
@@ -1651,16 +1651,6 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
 
         {!isExplore && <>
         <AboutSection />
-
-        {/* The support hub: the Trustpilot reviews, the donation board, the
-            sponsored referrals and the paid support button, gathered under one
-            collapsible "Support" heading. It is open by default and the
-            heading toggles it, the same way the featured-sites heading does.
-
-            It sits directly under About the directory now: those two are the
-            page's "who this is and how it stays free" pair, and the board
-            follows them instead of interrupting. */}
-        <SupportSection />
 
         <DiscussionBoard />
 

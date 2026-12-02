@@ -47,7 +47,7 @@ export function useSiteVotes(keys: string[]) {
     const controller = new AbortController();
     // The Worker limits bulk reads; stay below it even on a fully open strip.
     const all = keyList.split(",");
-    for (let start = 0; start < all.length; start += 20) {
+    for (let start = 0; start < all.length; start += 100) {
       void fetch(`${COUNTER_PROXY}/votes?keys=${encodeURIComponent(all.slice(start, start + 20).join(","))}`, { signal: controller.signal })
         .then((response) => response.ok ? response.json() : null)
         .then((data) => {

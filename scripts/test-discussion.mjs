@@ -71,8 +71,7 @@ assert.notEqual(trustedSignal, visitor(1), "The Worker replaces client-supplied 
 const homepage = fs.readFileSync("components/home-page.tsx", "utf8");
 // The prose half of the landing page: the support hub sits directly under About
 // the directory, and the board follows that pair.
-assert.match(homepage, /<AboutSection \/>[\s\S]*?<SupportSection \/>/, "The support hub sits directly under About the directory");
-assert.ok(homepage.indexOf("<SupportSection />") < homepage.indexOf("<DiscussionBoard />"), "The board follows the About and Support pair");
+assert.match(homepage, /<AboutSection \/>[\s\S]*?<DiscussionBoard \/>/, "The discussion board sits directly under About the directory");
 const board = fs.readFileSync("components/discussion-board.tsx", "utf8");
 assert.ok(!board.includes("dangerouslySetInnerHTML"));
 

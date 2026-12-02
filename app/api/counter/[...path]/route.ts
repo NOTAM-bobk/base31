@@ -14,7 +14,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * general proxy: the Worker's admin, publish and report routes stay unreachable
  * through it.
  */
-const ALLOWED = new Set(["submissions", "votes", "vote", "fire"]);
+const ALLOWED = new Set(["submissions", "votes", "vote", "fire", "discussion", "request-url"]);
 
 const workerUrl = (
   process.env.COUNTER_URL ||

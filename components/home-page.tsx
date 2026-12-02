@@ -45,6 +45,7 @@ import { FireButton } from "@/components/site-votes";
 import BestMatches from "@/components/best-matches";
 import { directorySections, sectionCount, sectionsWithMatches } from "@/lib/sections";
 import { compareVotes } from "@/lib/vote-ranking";
+import { COUNTER_PROXY } from "@/lib/counter-proxy";
 
 type Site = { name: string; subdomain: string; url: string; tags?: string[]; description?: string; show?: boolean; community?: boolean; createdAt?: number; icon?: string; lastChecked?: string; addedAt?: string };
 
@@ -576,7 +577,9 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
     const keys = [...visibleSites.map((site) => site.subdomain), ...userSites.map((site) => site.slug)]
       .slice(0, 100)
       .join(",");
-    fetch(`${counterUrl}/votes?keys=${encodeURIComponent(keys)}`, { signal: controller.signal })
+    // Through this site's own origin, so a filter that blocks workers.dev
+    // cannot leave every thumb showing a dash.
+    fetch(`${COUNTER_PROXY}/votes?keys=${encodeURIComponent(keys)}`, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("bad response"))))
       .then((data) => {
         if (data?.votes && typeof data.votes === "object") setVoteTotals(data.votes as Record<string, VoteTotals>);
@@ -730,7 +733,7 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
   // the worker is unreachable the vote still works locally.
   const sendVote = useCallback(async (key: string, from: VoteValue, to: VoteValue) => {
     try {
-      const response = await fetch(`${counterUrl}/vote`, {
+      const response = await fetch(`${COUNTER_PROXY}/vote`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key, from, to }),
@@ -753,7 +756,7 @@ export default function HomePage({ dict = EN, locale = "en", mode = "home" }: { 
   // nobody received.
   const sendFire = useCallback(async (key: string): Promise<boolean> => {
     try {
-      const response = await fetch(`${counterUrl}/fire`, {
+      const response = await fetch(`${COUNTER_PROXY}/fire`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key }),

@@ -6,8 +6,7 @@ import { mergeSubmissions, submissionVoteKey, type Submission } from "@/lib/subm
 import { compareVotes, totalVotes } from "@/lib/vote-ranking";
 import { tagTone } from "@/lib/directory";
 import { tick } from "@/lib/haptics";
-
-const counterUrl = (process.env.NEXT_PUBLIC_COUNTER_URL || "https://base31-directory-counter.sawyerbobk563.workers.dev").replace(/\/$/, "");
+import { COUNTER_PROXY } from "@/lib/counter-proxy";
 
 type LiveSubmission = { name?: unknown; url?: unknown; tags?: unknown };
 
@@ -39,7 +38,9 @@ export default function SubmissionList() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${counterUrl}/submissions`, { signal: controller.signal })
+    // Same-origin on purpose: the Worker's own workers.dev address is blocked
+    // on restricted networks, and this list is the whole home page.
+    fetch(`${COUNTER_PROXY}/submissions`, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { submissions?: LiveSubmission[] } | null) => {
         const list = Array.isArray(data?.submissions) ? data.submissions.map(fromWorker) : [];

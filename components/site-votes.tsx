@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tick } from "@/lib/haptics";
 import { isFireActive, readFireStamps, stampFire, type FireStamps } from "@/lib/fires";
-
-const counterUrl = process.env.NEXT_PUBLIC_COUNTER_URL || "https://base31-directory-counter.sawyerbobk563.workers.dev";
+import { COUNTER_PROXY } from "@/lib/counter-proxy";
 type Choice = -1 | 0 | 1;
 // `fires` is how many fires on this key are still inside their 24 hours; it is
 // the Worker's number, not a count of this visitor's clicks.
@@ -49,7 +48,7 @@ export function useSiteVotes(keys: string[]) {
     // The Worker limits bulk reads; stay below it even on a fully open strip.
     const all = keyList.split(",");
     for (let start = 0; start < all.length; start += 20) {
-      void fetch(`${counterUrl}/votes?keys=${encodeURIComponent(all.slice(start, start + 20).join(","))}`, { signal: controller.signal })
+      void fetch(`${COUNTER_PROXY}/votes?keys=${encodeURIComponent(all.slice(start, start + 20).join(","))}`, { signal: controller.signal })
         .then((response) => response.ok ? response.json() : null)
         .then((data) => {
           if (data?.votes) setTotals((current) => ({ ...current, ...data.votes }));
@@ -66,7 +65,7 @@ export function useSiteVotes(keys: string[]) {
     const to = from === direction ? 0 : direction;
     tick(12);
     try {
-      const response = await fetch(`${counterUrl}/vote`, {
+      const response = await fetch(`${COUNTER_PROXY}/vote`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, from, to }),
       });
       if (!response.ok) throw new Error("Vote failed");
@@ -98,7 +97,7 @@ export function useSiteVotes(keys: string[]) {
     setErrors((current) => ({ ...current, [key]: "" }));
     tick(18);
     try {
-      const response = await fetch(`${counterUrl}/fire`, {
+      const response = await fetch(`${COUNTER_PROXY}/fire`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }),
       });
       if (!response.ok) throw new Error("Fire failed");

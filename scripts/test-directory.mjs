@@ -499,6 +499,14 @@ const submissionList = fs.readFileSync("components/submission-list.tsx", "utf8")
 assert.ok(submissionList.includes("useSiteVotes(keys)"), "The list reads the shared vote totals");
 assert.ok(submissionList.includes("compareVotes("), "The list ranks with the rule every other surface shares");
 assert.ok(submissionList.includes("/submissions"), "The list reads the Worker's published submissions");
+// The browser must never call the Worker's workers.dev host itself: restrictive
+// networks block it, which is exactly what left the home page list empty.
+const counterRoute = fs.readFileSync("app/api/counter/[...path]/route.ts", "utf8");
+assert.ok(!submissionList.includes("base31-directory-counter."), "The submissions list calls this site's own origin, not the Worker host");
+assert.ok(submissionList.includes("COUNTER_PROXY"), "The submissions list reads through the same-origin proxy");
+assert.ok(counterRoute.includes('new Set(["submissions", "votes", "vote", "fire"])'), "The proxy forwards the list and the vote routes");
+assert.ok(!counterRoute.includes("request-url"), "The proxy is not a general pass-through to the Worker's write routes");
+assert.ok(!fs.readFileSync("components/site-votes.tsx", "utf8").includes("base31-directory-counter."), "Voting goes through this site's own origin too");
 assert.ok(workerSource.includes('url.pathname === "/submissions"'), "The Worker publishes a /submissions route");
 assert.ok(workerSource.includes("commitSubmissionToRepo(env, record)"), "A submission commits itself to the repository, which redeploys the site");
 const submissions = load("lib/submissions.ts");
@@ -585,7 +593,7 @@ assert.ok(workerSource.includes("prefix: FIRE_PREFIX"), "/stats folds the fires 
 // The fire button is drawn once and spent for a day per visitor; the browser's
 // own half of that rule lives beside the votes it is shown with.
 const siteVotesSource = fs.readFileSync("components/site-votes.tsx", "utf8");
-assert.ok(siteVotesSource.includes("${counterUrl}/fire"), "The shared vote component posts a fire");
+assert.ok(siteVotesSource.includes("${COUNTER_PROXY}/fire"), "The shared vote component posts a fire through the same-origin proxy");
 assert.ok(siteVotesSource.includes("export function FireButton("), "The fire button is drawn in exactly one place");
 assert.equal((home.match(/<FireButton/g) || []).length, 1, "An /explore card carries the fire button too");
 assert.ok(home.includes("isFireActive(fireStamps, site.subdomain)"), "A card's fire is spent for the visitor who cast it");

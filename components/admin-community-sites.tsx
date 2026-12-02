@@ -8,6 +8,27 @@ type DmcaRequest = { id: string; name: string; email: string; organization?: str
 type Subscriber = { email: string; verified: boolean };
 type BugReport = { id: string; message: string; page: string; email?: string; createdAt: number };
 
+// Premium spots are a fixed three-slot form: the site renders at most three,
+// and every slot is optional so a blank row simply is not saved.
+type PremiumSlot = { name: string; url: string; tags: string };
+const MAX_PREMIUM_SPOTS = 3;
+
+const blankPremiumSlots = (): PremiumSlot[] =>
+  Array.from({ length: MAX_PREMIUM_SPOTS }, () => ({ name: "", url: "", tags: "" }));
+
+const premiumSlotsFrom = (value: unknown): PremiumSlot[] => {
+  const list = Array.isArray(value) ? value : [];
+  return blankPremiumSlots().map((slot, index) => {
+    const entry = list[index] as { name?: unknown; url?: unknown; tags?: unknown } | undefined;
+    if (!entry || typeof entry !== "object") return slot;
+    return {
+      name: typeof entry.name === "string" ? entry.name : "",
+      url: typeof entry.url === "string" ? entry.url : "",
+      tags: Array.isArray(entry.tags) ? entry.tags.filter((tag): tag is string => typeof tag === "string").join(", ") : "",
+    };
+  });
+};
+
 export default function AdminCommunitySites() {
   const [password, setPassword] = useState("");
   const [sites, setSites] = useState<AdminSite[]>([]);
@@ -22,12 +43,16 @@ export default function AdminCommunitySites() {
   // The Worker has no approval flag, so a reload starts this list empty again.
   const [approved, setApproved] = useState<Record<string, string | null>>({});
   const [approving, setApproving] = useState<string | null>(null);
+  const [premium, setPremium] = useState<PremiumSlot[]>(blankPremiumSlots);
+  const [premiumCommit, setPremiumCommit] = useState<string | null>(null);
+  const [savingPremium, setSavingPremium] = useState(false);
 
   // Empties the inbox. Called whenever the page stops being signed in, so the
   // section counts can never keep showing the last admin's numbers.
   const clearData = useCallback(() => {
     setSites([]); setRequests([]); setDmca([]); setSubscribers([]); setReports([]); setSignedIn(false);
     setApproved({}); setApproving(null);
+    setPremium(blankPremiumSlots()); setPremiumCommit(null);
   }, []);
 
   const authHeaders = useCallback(() => ({ "x-admin-password": password.trim(), "Content-Type": "application/json" }), [password]);
@@ -43,6 +68,8 @@ export default function AdminCommunitySites() {
       setDmca(Array.isArray(data?.dmca) ? data.dmca : []);
       setSubscribers(Array.isArray(data?.subscribers) ? data.subscribers : []);
       setReports(Array.isArray(data?.reports) ? data.reports : []);
+      setPremium(premiumSlotsFrom(data?.premiumSpots));
+      setPremiumCommit(null);
       setSignedIn(true);
       setStatus("Admin data loaded.");
     } catch (error) {
@@ -82,6 +109,35 @@ export default function AdminCommunitySites() {
       setStatus(`${site.title} was committed to the repository${typeof data?.files === "number" ? ` (${data.files} ${data.files === 1 ? "file" : "files"})` : ""}.`);
     } catch (error) { setStatus(error instanceof Error ? error.message : "Could not commit that site."); }
     finally { setApproving(null); }
+  };
+
+  // Saving commits config/premium-spots.json through the GitHub API, exactly
+  // like a submission commits itself: the commit is the change, and the push
+  // rebuild is what puts the spots above the live list.
+  const savePremium = async (slots: PremiumSlot[]) => {
+    const spots = slots
+      .map((slot) => ({
+        name: slot.name.trim(),
+        url: slot.url.trim(),
+        tags: slot.tags.split(",").map((tag) => tag.trim().replace(/^#/, "")).filter(Boolean).slice(0, 8),
+      }))
+      .filter((spot) => spot.name || spot.url);
+    if (spots.some((spot) => !spot.name || !spot.url)) {
+      setStatus("Every premium spot needs both a name and a link.");
+      return;
+    }
+    setSavingPremium(true); setStatus("");
+    try {
+      const response = await fetch("/api/admin", { method: "POST", headers: authHeaders(), body: JSON.stringify({ kind: "premium", spots }) });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(data?.error || "Could not save the premium spots.");
+      setPremium(premiumSlotsFrom(Array.isArray(data?.spots) ? data.spots : spots));
+      setPremiumCommit(typeof data?.commitUrl === "string" ? data.commitUrl : null);
+      setStatus(spots.length === 0
+        ? "Premium spots cleared. The next build shows the list without them."
+        : `Saved ${spots.length} premium ${spots.length === 1 ? "spot" : "spots"}. The next build pins them above the list.`);
+    } catch (error) { setStatus(error instanceof Error ? error.message : "Could not save the premium spots."); }
+    finally { setSavingPremium(false); }
   };
 
   const removeSite = async (site: AdminSite) => {
@@ -148,8 +204,29 @@ export default function AdminCommunitySites() {
         <p className="admin-empty" role="status">Sign in to load the inbox. While you are signed out no counts or entries are shown, so the page never displays the last loaded numbers.</p>
       ) : (
         <>
-          <section className="admin-section" id="premium"><div className="admin-section-head"><h2>Premium spots</h2><span className="mono">0 / 3</span></div>
-            <p className="admin-empty">No premium spots set yet. Up to three submitted URLs can be pinned to the top of the list.</p>
+          <section className="admin-section" id="premium"><div className="admin-section-head"><h2>Premium spots</h2><span className="mono">{premium.filter((slot) => slot.name.trim() || slot.url.trim()).length} / {MAX_PREMIUM_SPOTS}</span></div>
+            <p className="admin-hint">Pin up to three URLs above the vote list. Saving commits <code>config/premium-spots.json</code>, and the build that follows is what shows them; leave a slot empty to skip it.</p>
+            <form className="admin-premium-form" onSubmit={(event) => { event.preventDefault(); void savePremium(premium); }}>
+              {premium.map((slot, index) => (
+                <fieldset className="admin-premium-slot" key={index}>
+                  <legend className="mono">spot {index + 1}</legend>
+                  <label>Name
+                    <input value={slot.name} onChange={(event) => { const value = event.target.value; setPremium((current) => current.map((entry, at) => at === index ? { ...entry, name: value } : entry)); }} placeholder="Site name" disabled={savingPremium} />
+                  </label>
+                  <label>Link
+                    <input value={slot.url} onChange={(event) => { const value = event.target.value; setPremium((current) => current.map((entry, at) => at === index ? { ...entry, url: value } : entry)); }} placeholder="https://example.com" inputMode="url" disabled={savingPremium} />
+                  </label>
+                  <label>Tags
+                    <input value={slot.tags} onChange={(event) => { const value = event.target.value; setPremium((current) => current.map((entry, at) => at === index ? { ...entry, tags: value } : entry)); }} placeholder="utility, design" disabled={savingPremium} />
+                  </label>
+                </fieldset>
+              ))}
+              <div className="admin-premium-actions">
+                <button type="submit" disabled={savingPremium}>{savingPremium ? "Saving…" : "Save premium spots"}</button>
+                <button type="button" className="admin-signout" disabled={savingPremium} onClick={() => void savePremium(blankPremiumSlots())}>Clear all</button>
+                {premiumCommit && <a className="admin-approved mono" href={premiumCommit} target="_blank" rel="noreferrer">Saved · view commit</a>}
+              </div>
+            </form>
           </section>
           <section className="admin-section" id="dmca"><div className="admin-section-head"><h2>DMCA takedown requests</h2><span className="mono">{dmca.length}</span></div>
             {dmca.length === 0 ? <p className="admin-empty">No takedown requests.</p> : dmca.map((item) => (

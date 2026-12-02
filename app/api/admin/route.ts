@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import premiumSpotsConfig from "@/config/premium-spots.json";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,103 @@ const safeRepoPath = (value: unknown): value is string => {
   if (typeof value !== "string" || value.length === 0 || value.length > 200) return false;
   if (value.startsWith("/") || value.includes("\\")) return false;
   return value.split("/").every((part) => part !== "" && part !== "." && part !== "..");
+};
+
+// Premium spots are a committed file, not Worker state: the built site imports
+// config/premium-spots.json, so saving here commits that file and the ordinary
+// push-triggered rebuild is what pins the spots above the vote list.
+const PREMIUM_FILE = "config/premium-spots.json";
+const MAX_PREMIUM_SPOTS = 3;
+
+type PremiumSpot = { name: string; url: string; tags: string[] };
+
+const premiumKey = (url: string): string => {
+  try {
+    const parsed = new URL(url);
+    parsed.hash = "";
+    return parsed.href.replace(/\/$/, "");
+  } catch {
+    return url.trim();
+  }
+};
+
+/** The spots as they stand in the committed file, which is what the site renders. */
+const readPremiumSpots = (): PremiumSpot[] =>
+  (Array.isArray(premiumSpotsConfig) ? premiumSpotsConfig : [])
+    .map((entry) => entry as { name?: unknown; url?: unknown; tags?: unknown })
+    .filter((entry) => !!entry && typeof entry === "object" && typeof entry.name === "string" && typeof entry.url === "string")
+    .map((entry) => ({
+      name: String(entry.name).slice(0, 120),
+      url: String(entry.url),
+      tags: Array.isArray(entry.tags)
+        ? entry.tags.filter((tag): tag is string => typeof tag === "string").slice(0, 8)
+        : [],
+    }))
+    .slice(0, MAX_PREMIUM_SPOTS);
+
+/** Validates an admin save: at most three spots, each with a name and an http(s) link. */
+const parsePremiumSpots = (value: unknown): { spots: PremiumSpot[] } | { error: string } => {
+  if (!Array.isArray(value)) return { error: "Send the premium spots as a list." };
+  if (value.length > MAX_PREMIUM_SPOTS) return { error: `Up to ${MAX_PREMIUM_SPOTS} premium spots can be set.` };
+  const spots: PremiumSpot[] = [];
+  const seen = new Set<string>();
+  for (const raw of value) {
+    const entry = raw as { name?: unknown; url?: unknown; tags?: unknown } | null;
+    if (!entry || typeof entry !== "object") return { error: "Every premium spot needs a name and a link." };
+    const name = typeof entry.name === "string" ? entry.name.trim().slice(0, 120) : "";
+    const url = typeof entry.url === "string" ? entry.url.trim() : "";
+    if (!name || !url) return { error: "Every premium spot needs a name and a link." };
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return { error: `${name} needs a full http:// or https:// link.` };
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return { error: `${name} needs a full http:// or https:// link.` };
+    }
+    const key = premiumKey(url);
+    if (seen.has(key)) return { error: `${name} is listed twice.` };
+    seen.add(key);
+    spots.push({
+      name,
+      url,
+      tags: Array.isArray(entry.tags)
+        ? entry.tags
+            .filter((tag): tag is string => typeof tag === "string")
+            .map((tag) => tag.trim().replace(/^#/, ""))
+            .filter(Boolean)
+            .slice(0, 8)
+        : [],
+    });
+  }
+  return { spots };
+};
+
+/** Writes the whole premium list through the Contents API as one commit. */
+const commitPremiumSpots = async (spots: PremiumSpot[]) => {
+  if (!githubToken) throw new Error("Set GITHUB_TOKEN in Vercel before saving premium spots.");
+  let sha: string | undefined;
+  try {
+    const existing = await githubRequest(`/contents/${PREMIUM_FILE}?ref=${encodeURIComponent(githubBranch)}`);
+    if (typeof existing.sha === "string") sha = existing.sha;
+  } catch {
+    // A missing file is created by the first save; anything else fails on the write.
+  }
+  const content = Buffer.from(`${JSON.stringify(spots, null, 2)}\n`, "utf8").toString("base64");
+  const commit = await githubRequest(`/contents/${PREMIUM_FILE}`, {
+    method: "PUT",
+    body: JSON.stringify({
+      message: spots.length === 0
+        ? "Clear premium spots"
+        : `Set premium spots: ${spots.map((spot) => spot.name).join(", ")}`,
+      content,
+      branch: githubBranch,
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  const info = commit.commit as { html_url?: unknown } | undefined;
+  return { spots, commitUrl: typeof info?.html_url === "string" ? info.html_url : null };
 };
 
 type GithubError = { message?: unknown };
@@ -141,16 +239,30 @@ export async function GET(request: Request) {
     cache: "no-store",
   });
   const body = await response.json().catch(() => ({ error: "Invalid Worker response." }));
-  return NextResponse.json(body, { status: response.status });
+  if (!response.ok) return NextResponse.json(body, { status: response.status });
+  // The inbox reads the spots from the same committed file the site builds from,
+  // so the admin form always starts at what is live rather than a stale copy.
+  return NextResponse.json({ ...body, premiumSpots: readPremiumSpots() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
   if (!authorized(request)) return NextResponse.json({ error: "Invalid admin password." }, { status: 401 });
-  let payload: { kind?: unknown; slug?: unknown };
+  let payload: { kind?: unknown; slug?: unknown; spots?: unknown };
   try {
     payload = (await request.json()) as typeof payload;
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  if (payload.kind === "premium") {
+    const parsed = parsePremiumSpots(payload.spots);
+    if ("error" in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 });
+    try {
+      const result = await commitPremiumSpots(parsed.spots);
+      return NextResponse.json({ success: true, ...result }, { headers: { "Cache-Control": "no-store" } });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not save the premium spots.";
+      return NextResponse.json({ error: message }, { status: githubToken ? 502 : 503 });
+    }
   }
   if (payload.kind !== "approve" || !validSlug(payload.slug)) {
     return NextResponse.json({ error: "Invalid approval request." }, { status: 400 });

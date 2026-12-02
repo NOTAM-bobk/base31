@@ -45,10 +45,12 @@ export function useSiteVotes(keys: string[]) {
   useEffect(() => {
     if (!keyList) return;
     const controller = new AbortController();
-    // The Worker limits bulk reads; stay below it even on a fully open strip.
+    // The Worker accepts at most 100 keys per bulk read, so every key goes out
+    // in one request per hundred and none are skipped between batches.
     const all = keyList.split(",");
     for (let start = 0; start < all.length; start += 100) {
-      void fetch(`${COUNTER_PROXY}/votes?keys=${encodeURIComponent(all.slice(start, start + 20).join(","))}`, { signal: controller.signal })
+      const batch = all.slice(start, start + 100);
+      void fetch(`${COUNTER_PROXY}/votes?keys=${encodeURIComponent(batch.join(","))}`, { signal: controller.signal })
         .then((response) => response.ok ? response.json() : null)
         .then((data) => {
           if (data?.votes) setTotals((current) => ({ ...current, ...data.votes }));

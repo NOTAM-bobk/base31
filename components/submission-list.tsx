@@ -98,7 +98,13 @@ export default function SubmissionList({
     [allSubmissions, selectedWeekId, weeks]
   );
 
-  const keys = useMemo(() => allSubmissions.map((entry) => submissionVoteKey(entry.url)), [allSubmissions]);
+  // Premium spots are rendered from the committed config rather than the
+  // submission feed, so their keys have to be requested too; otherwise their
+  // buttons read as a dash until the same URL also arrives through the API.
+  const keys = useMemo(
+    () => [...allSubmissions, ...premiumList].map((entry) => submissionVoteKey(entry.url)),
+    [allSubmissions]
+  );
   const votes = useSiteVotes(keys);
 
   // Tag chips auto-created from submission tags in the active week

@@ -113,5 +113,15 @@
       "letter-writing"
     ],
     "addedAt": "2026-12-03"
+  },
+  {
+    "name": "SantaLoop",
+    "url": "https://santaloop.site/",
+    "tags": [
+      "utility",
+      "christmas",
+      "gift-exchange"
+    ],
+    "addedAt": "2026-12-03"
   }
 ]

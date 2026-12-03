@@ -338,5 +338,13 @@
     "tags": ["korean", "discussion", "arguments"],
     "description": "A Korean-language discussion site where public questions carry source-linked arguments for and against. Cream-framed cards form a one-question-at-a-time reel with previous and next controls. Guests can read and respond; proposing a question needs an account, automatic news questions are labelled, and the responses are not representative polling, so read them as a debate rather than a survey.",
     "addedAt": "2026-10-06"
+  },
+  {
+    "name": "Ant Games",
+    "url": "https://antgames.ai/",
+    "category": "Games",
+    "tags": ["game", "browser", "strategy", "physics", "roguelite", "no-login"],
+    "description": "Four original free browser games playable with no sign-up or installation: Warship Workshop (3D warship builder & auto battler), Bridge Stress Test (physics bridge sim), Scarecrow Smasher (move-only arena brawler), and Star Against the Dark (orbital roguelite). No pay-to-win; ad-supported. Submitted by its team.",
+    "addedAt": "2026-12-02"
   }
 ]

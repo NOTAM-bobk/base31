@@ -50,5 +50,18 @@
       "holiday"
     ],
     "addedAt": "2026-12-03"
+  },
+  {
+    "name": "Voice AI Checker",
+    "url": "https://voiceaichecker.com/",
+    "tags": [
+      "ai",
+      "audio",
+      "voice",
+      "deepfake-detection",
+      "security",
+      "web-tool"
+    ],
+    "addedAt": "2026-12-03"
   }
 ]

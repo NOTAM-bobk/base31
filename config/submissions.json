@@ -19,5 +19,15 @@
       "browser-game"
     ],
     "addedAt": "2026-12-02"
+  },
+  {
+    "name": "Room Rubato",
+    "url": "https://room-rubato.vercel.app/",
+    "tags": [
+      "art",
+      "interactive",
+      "visual-perception"
+    ],
+    "addedAt": "2026-12-03"
   }
 ]

@@ -39,5 +39,16 @@
       "ai-tools"
     ],
     "addedAt": "2026-12-03"
+  },
+  {
+    "name": "AdventCalendar.day",
+    "url": "https://adventcalendar.day/",
+    "tags": [
+      "christmas",
+      "ai",
+      "advent-calendar",
+      "holiday"
+    ],
+    "addedAt": "2026-12-03"
   }
 ]

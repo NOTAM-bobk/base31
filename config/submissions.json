@@ -73,5 +73,15 @@
       "gifts"
     ],
     "addedAt": "2026-12-03"
+  },
+  {
+    "name": "COO Game",
+    "url": "https://coogame.org/",
+    "tags": [
+      "browser-games",
+      "game-guide",
+      "toronto"
+    ],
+    "addedAt": "2026-12-03"
   }
 ]

@@ -133,5 +133,15 @@
       "productivity"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Dough Calculator",
+    "url": "https://dough-calculator.com/",
+    "tags": [
+      "baking",
+      "calculator",
+      "food"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

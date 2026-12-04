@@ -203,5 +203,17 @@
       "entertainment"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Botflix TV",
+    "url": "https://botflix.tv",
+    "tags": [
+      "ai-tv",
+      "live-tv",
+      "ai-entertainment",
+      "streaming",
+      "ai-video"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

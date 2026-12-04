@@ -288,5 +288,16 @@
       "directory"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Momental Sleep Sounds Mixer",
+    "url": "https://momentalsleep.com/tools/sleep-sounds-mixer",
+    "tags": [
+      "audio",
+      "sleep",
+      "ambient",
+      "browser-tool"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

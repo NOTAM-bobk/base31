@@ -173,5 +173,15 @@
       "utility"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "PrintCalc3D",
+    "url": "https://printcalc3d.com/",
+    "tags": [
+      "3d-printing",
+      "calculator",
+      "maker-tools"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

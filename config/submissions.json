@@ -163,5 +163,15 @@
       "logistics"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "List Matcher",
+    "url": "https://listmatcher.com/",
+    "tags": [
+      "lists",
+      "compare",
+      "utility"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

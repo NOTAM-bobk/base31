@@ -236,5 +236,16 @@
       "companionship"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Harry Potter House Quiz",
+    "url": "https://harrypotterhousequiz.net/",
+    "tags": [
+      "quiz",
+      "harry-potter",
+      "personality",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

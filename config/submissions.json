@@ -153,5 +153,15 @@
       "volume"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "FreightClass",
+    "url": "https://freightclass.app/",
+    "tags": [
+      "freight",
+      "calculator",
+      "logistics"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

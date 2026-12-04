@@ -183,5 +183,15 @@
       "maker-tools"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Maze Generator",
+    "url": "https://mazegenerator.app/",
+    "tags": [
+      "maze",
+      "puzzles",
+      "printable"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

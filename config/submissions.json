@@ -267,5 +267,15 @@
       "chinese"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Fortillion",
+    "url": "https://fortillion.net/",
+    "tags": [
+      "browser-game",
+      "daily-quiz",
+      "trivia"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

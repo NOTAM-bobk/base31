@@ -143,5 +143,15 @@
       "food"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "LouderKit",
+    "url": "https://louderkit.com/",
+    "tags": [
+      "audio",
+      "video",
+      "volume"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

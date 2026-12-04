@@ -123,5 +123,15 @@
       "gift-exchange"
     ],
     "addedAt": "2026-12-03"
+  },
+  {
+    "name": "Punch Clock Calculator",
+    "url": "https://punchclockcalculator.com/",
+    "tags": [
+      "time-tracking",
+      "calculator",
+      "productivity"
+    ],
+    "addedAt": "2026-12-04"
   }
 ]

@@ -349,5 +349,16 @@
       "small-business"
     ],
     "addedAt": "2026-12-05"
+  },
+  {
+    "name": "Ambient Sound Online",
+    "url": "https://ambientsound.online/",
+    "tags": [
+      "ambient",
+      "music",
+      "interactive",
+      "generative-art"
+    ],
+    "addedAt": "2026-12-05"
   }
 ]

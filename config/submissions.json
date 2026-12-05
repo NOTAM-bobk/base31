@@ -299,5 +299,15 @@
       "browser-tool"
     ],
     "addedAt": "2026-12-04"
+  },
+  {
+    "name": "Word Puzzle World",
+    "url": "https://wordpuzzleworld.com/",
+    "tags": [
+      "word-puzzles",
+      "education",
+      "games"
+    ],
+    "addedAt": "2026-12-05"
   }
 ]

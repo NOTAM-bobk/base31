@@ -329,5 +329,15 @@
       "spotify-wrapped"
     ],
     "addedAt": "2026-12-05"
+  },
+  {
+    "name": "Nightcore Tools",
+    "url": "https://nightcore.tools/",
+    "tags": [
+      "audio",
+      "music",
+      "utility"
+    ],
+    "addedAt": "2026-12-05"
   }
 ]

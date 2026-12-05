@@ -319,5 +319,15 @@
       "creative"
     ],
     "addedAt": "2026-12-05"
+  },
+  {
+    "name": "Find My Audio Twin",
+    "url": "https://findmyaudiotwin.one/",
+    "tags": [
+      "music",
+      "social",
+      "spotify-wrapped"
+    ],
+    "addedAt": "2026-12-05"
   }
 ]

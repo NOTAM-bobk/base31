@@ -380,5 +380,16 @@
       "indie"
     ],
     "addedAt": "2026-12-12"
+  },
+  {
+    "name": "NVMe.info",
+    "url": "https://nvme.info/",
+    "tags": [
+      "linux",
+      "storage",
+      "benchmark",
+      "tools"
+    ],
+    "addedAt": "2026-12-12"
   }
 ]

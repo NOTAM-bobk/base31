@@ -421,5 +421,16 @@
       "russian"
     ],
     "addedAt": "2026-12-12"
+  },
+  {
+    "name": "MELD",
+    "url": "https://meldlive.fun",
+    "tags": [
+      "word-game",
+      "daily-game",
+      "multiplayer",
+      "party-game"
+    ],
+    "addedAt": "2026-12-12"
   }
 ]

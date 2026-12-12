@@ -360,5 +360,15 @@
       "generative-art"
     ],
     "addedAt": "2026-12-05"
+  },
+  {
+    "name": "ez.lol",
+    "url": "https://ez.lol/",
+    "tags": [
+      "startpage",
+      "utility",
+      "browser-games"
+    ],
+    "addedAt": "2026-12-12"
   }
 ]

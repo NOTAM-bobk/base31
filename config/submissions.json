@@ -456,5 +456,15 @@
       "browser"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "Rigged Today",
+    "url": "https://rigged.today/",
+    "tags": [
+      "browser-games",
+      "satire",
+      "news"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

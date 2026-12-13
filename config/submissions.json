@@ -476,5 +476,15 @@
       "browser-games"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "Quiz Lantern",
+    "url": "https://quizlantern.com/",
+    "tags": [
+      "personality",
+      "quiz",
+      "games"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

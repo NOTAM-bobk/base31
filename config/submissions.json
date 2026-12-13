@@ -445,5 +445,16 @@
       "2026"
     ],
     "addedAt": "2026-12-12"
+  },
+  {
+    "name": "Klakk Keyboard Sounds",
+    "url": "https://tryklakk.com/en/keyboard-sounds/",
+    "tags": [
+      "audio",
+      "keyboard",
+      "interaction",
+      "browser"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

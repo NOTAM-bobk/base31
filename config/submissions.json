@@ -486,5 +486,15 @@
       "games"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "Yeet a Snowman - Ghost Trial",
+    "url": "https://yeet-a-snowman.vercel.app/",
+    "tags": [
+      "games",
+      "arcade",
+      "winter"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

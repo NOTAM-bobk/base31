@@ -496,5 +496,17 @@
       "winter"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "Together — The vending machine that gives excuses as change",
+    "url": "https://togetherbits.com/work/5a90d858-d14f-40b8-89d1-d9971400e06a",
+    "tags": [
+      "interactive",
+      "browser-toy",
+      "comedy",
+      "creative-coding",
+      "remix"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

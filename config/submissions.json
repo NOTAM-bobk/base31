@@ -530,5 +530,15 @@
       "guides"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "KaomojiBox",
+    "url": "https://kaomojibox.com/",
+    "tags": [
+      "kaomoji",
+      "text",
+      "emoticons"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

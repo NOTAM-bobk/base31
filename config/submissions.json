@@ -466,5 +466,15 @@
       "news"
     ],
     "addedAt": "2026-12-13"
+  },
+  {
+    "name": "Sinvela",
+    "url": "https://sinvela.com/",
+    "tags": [
+      "quiz",
+      "personality-quiz",
+      "browser-games"
+    ],
+    "addedAt": "2026-12-13"
   }
 ]

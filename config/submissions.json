@@ -622,5 +622,16 @@
       "card-collection"
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "name": "What You Don’t Know",
+    "url": "https://whatyoudontknow.org/",
+    "tags": [
+      "philosophy",
+      "artificial-intelligence",
+      "nature",
+      "short-films"
+    ],
+    "addedAt": "2026-12-14"
   }
 ]

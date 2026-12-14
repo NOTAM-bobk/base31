@@ -653,5 +653,15 @@
       "photography"
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "name": "FriendTagWall",
+    "url": "https://friendtagwall.com/",
+    "tags": [
+      "fun",
+      "social",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-14"
   }
 ]

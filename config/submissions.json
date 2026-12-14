@@ -582,5 +582,15 @@
       "music"
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "name": "Pet the Cat by Cat Sudoku",
+    "url": "https://catsudoku.org/pet-the-cat?utm_source=base31&utm_medium=referral&utm_campaign=pet_the_cat_launch",
+    "tags": [
+      "browser-toy",
+      "cozy",
+      "cats"
+    ],
+    "addedAt": "2026-12-14"
   }
 ]

@@ -592,5 +592,15 @@
       "cats"
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "name": "Food Picker Wheel",
+    "url": "https://mealpickerwheel.com/",
+    "tags": [
+      "tools",
+      "food",
+      "randomizer"
+    ],
+    "addedAt": "2026-12-14"
   }
 ]

@@ -673,5 +673,15 @@
       "office-humor"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "A Hundred Lights",
+    "url": "https://gptisgod.com/100",
+    "tags": [
+      "interactive-art",
+      "browser-toy",
+      "webgl"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

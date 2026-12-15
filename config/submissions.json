@@ -683,5 +683,15 @@
       "webgl"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "TOBIDASE Photo Postcard",
+    "url": "https://tobidase.co.jp/demo/photo-frame",
+    "tags": [
+      "photography",
+      "design",
+      "interactive"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

@@ -744,5 +744,15 @@
       "web-app"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "PlayFree Games",
+    "url": "https://play-free.games/",
+    "tags": [
+      "browser-games",
+      "arcade",
+      "puzzles"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

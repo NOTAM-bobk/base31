@@ -734,5 +734,15 @@
       "pets"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "MomentRescue",
+    "url": "https://momentrescue.com/",
+    "tags": [
+      "photo-repair",
+      "image-editing",
+      "web-app"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

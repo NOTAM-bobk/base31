@@ -798,5 +798,17 @@
       "indie"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "BannerPixel",
+    "url": "https://bannerpixel.com/",
+    "tags": [
+      "tools",
+      "design",
+      "minecraft",
+      "games",
+      "browser-tool"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

@@ -693,5 +693,15 @@
       "interactive"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "AnswerDig",
+    "url": "https://www.answerdig.com/",
+    "tags": [
+      "guides",
+      "puzzles",
+      "trivia"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

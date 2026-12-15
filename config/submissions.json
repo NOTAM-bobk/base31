@@ -724,5 +724,15 @@
       "arcade"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Pet Memorial Hall",
+    "url": "https://petmemorialhall.com/hall",
+    "tags": [
+      "webgl",
+      "interactive",
+      "pets"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

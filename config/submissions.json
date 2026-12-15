@@ -764,5 +764,15 @@
       "file-formats"
     ],
     "addedAt": "2026-12-15"
+  },
+  {
+    "name": "Pokémon Weakness Chart",
+    "url": "https://www.best-gbagames.com/pokemon/weakness-chart/",
+    "tags": [
+      "pokemon",
+      "games",
+      "interactive-chart"
+    ],
+    "addedAt": "2026-12-15"
   }
 ]

@@ -905,5 +905,17 @@
       "birthday-countdown"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "WoW Arena Browser",
+    "url": "https://wowarenabrowser.com",
+    "tags": [
+      "wow",
+      "arena",
+      "pvp",
+      "browser-game",
+      "gaming"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

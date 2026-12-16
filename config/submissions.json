@@ -831,5 +831,17 @@
       "games"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "CatCraft – Your own cat in Minecraft Java",
+    "url": "https://craftyourcat.com/",
+    "tags": [
+      "minecraft",
+      "cats",
+      "3d",
+      "browser-tool",
+      "neoforge"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

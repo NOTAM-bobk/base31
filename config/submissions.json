@@ -854,5 +854,15 @@
       "gaming-platform"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "PlayUnblocked",
+    "url": "https://playunblocked.github.io/",
+    "tags": [
+      "games",
+      "browser-games",
+      "arcade"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

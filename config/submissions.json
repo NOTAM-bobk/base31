@@ -928,5 +928,17 @@
       "holiday-wishes"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "Hamburger Hill Game",
+    "url": "https://hamburgerhillgame.com",
+    "tags": [
+      "game",
+      "fps",
+      "guide",
+      "tactical",
+      "gaming"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

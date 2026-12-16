@@ -894,5 +894,16 @@
       "web-experience"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "Light My Cake",
+    "url": "https://lightmycake.com",
+    "tags": [
+      "virtual-birthday-cake",
+      "birthday-cards",
+      "candles",
+      "birthday-countdown"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

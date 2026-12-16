@@ -864,5 +864,15 @@
       "arcade"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "ShouldI",
+    "url": "https://shouldi.fyi/",
+    "tags": [
+      "interactive",
+      "decision-making",
+      "reflection"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

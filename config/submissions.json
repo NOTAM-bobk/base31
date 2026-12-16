@@ -940,5 +940,15 @@
       "gaming"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "Life Simulator Games",
+    "url": "https://lifesimulatorgames.com",
+    "tags": [
+      "life-simulator",
+      "browser-games",
+      "simulation-games"
+    ],
+    "addedAt": "2026-12-16"
   }
 ]

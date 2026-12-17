@@ -961,5 +961,15 @@
       "reference"
     ],
     "addedAt": "2026-12-16"
+  },
+  {
+    "name": "q4.gg",
+    "url": "https://q4.gg/",
+    "tags": [
+      "games",
+      "multiplayer",
+      "browser-games"
+    ],
+    "addedAt": "2026-12-17"
   }
 ]

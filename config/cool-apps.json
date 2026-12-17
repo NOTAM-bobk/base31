@@ -309,5 +309,13 @@
     "url": "https://szj2ys.github.io/lookslate-beginner-routine-checklist/",
     "tags": ["utility", "makeup", "checklist", "offline"],
     "description": "A free browser checklist for a beginner makeup routine, with optional eyeshadow, progress, reset and print. It works offline after download; checks are not saved between visits. Built with AI assistance by Lookslate."
+  },
+  {
+    "name": "SpokesX Audio Loudness & Ducking Calculator",
+    "category": "Media & sound",
+    "url": "https://www.spokesx.com/tools/video-audio-loudness-lufs-calculator",
+    "tags": ["audio", "video", "calculator", "no-login", "utility"],
+    "description": "A free browser calculator that sums dialogue, music bed and SFX loudness (LUFS), checks WCAG 1.4.7 20 dB dialogue separation and lossy AAC/Opus true-peak headroom across YouTube, TikTok/Reels, podcast and EBU R128 targets, and generates local FFmpeg loudnorm/sidechaincompress commands with no login or upload. It computes deterministic loudness math from entered stem levels rather than measuring audio files directly; SpokesX's separate AI video studio is paid. Submitted by the SpokesX team.",
+    "addedAt": "2026-12-17"
   }
 ]

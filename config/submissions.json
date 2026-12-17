@@ -1011,5 +1011,16 @@
       "game-guides"
     ],
     "addedAt": "2026-12-17"
+  },
+  {
+    "name": "ImgRev",
+    "url": "https://imgrev.com/",
+    "tags": [
+      "ai",
+      "images",
+      "design",
+      "editing"
+    ],
+    "addedAt": "2026-12-17"
   }
 ]

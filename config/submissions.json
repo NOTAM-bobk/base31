@@ -991,5 +991,15 @@
       "logic"
     ],
     "addedAt": "2026-12-17"
+  },
+  {
+    "name": "Memory Test Games",
+    "url": "https://memorytestgames.com/",
+    "tags": [
+      "browser-games",
+      "memory",
+      "puzzles"
+    ],
+    "addedAt": "2026-12-17"
   }
 ]

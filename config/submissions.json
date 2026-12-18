@@ -1053,5 +1053,15 @@
       "apps"
     ],
     "addedAt": "2026-12-17"
+  },
+  {
+    "name": "BrandPatrol",
+    "url": "https://brandpatrol.net/",
+    "tags": [
+      "brand-bidding",
+      "ad-hijacking",
+      "affiliate-monitoring"
+    ],
+    "addedAt": "2026-12-18"
   }
 ]

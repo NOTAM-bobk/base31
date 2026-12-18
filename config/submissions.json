@@ -1086,5 +1086,16 @@
       "roguelike"
     ],
     "addedAt": "2026-12-18"
+  },
+  {
+    "name": "LawAsked",
+    "url": "https://lawasked.com/",
+    "tags": [
+      "legal-information",
+      "plain-english",
+      "statutes",
+      "reference"
+    ],
+    "addedAt": "2026-12-18"
   }
 ]

@@ -1097,5 +1097,15 @@
       "reference"
     ],
     "addedAt": "2026-12-18"
+  },
+  {
+    "name": "Talebound Puzzle Solver",
+    "url": "https://taleboundpuzzlesolver.com/",
+    "tags": [
+      "puzzle-solver",
+      "world-of-warcraft",
+      "talebound"
+    ],
+    "addedAt": "2026-12-18"
   }
 ]

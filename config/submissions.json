@@ -1118,5 +1118,16 @@
       "browser-game"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "OpenCode Cloud Browser Workspace",
+    "url": "https://0pencode.com/",
+    "tags": [
+      "ai-chat",
+      "coding-workspace",
+      "browser-ide",
+      "bring-your-own-key"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

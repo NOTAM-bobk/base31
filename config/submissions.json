@@ -1250,5 +1250,17 @@
       "productivity"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "Calcula ValorHoy",
+    "url": "https://calculavalorhoy.com/",
+    "tags": [
+      "calculators",
+      "finance",
+      "uf",
+      "utm",
+      "finiquito"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

@@ -1129,5 +1129,16 @@
       "bring-your-own-key"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "Quick Reaction Games",
+    "url": "https://quick-reaction-games.com/",
+    "tags": [
+      "reaction-time",
+      "cps-test",
+      "brain-games",
+      "daily-challenge"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

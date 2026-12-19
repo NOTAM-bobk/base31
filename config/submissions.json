@@ -1162,5 +1162,16 @@
       "birthday"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "Localaiwiki",
+    "url": "https://localaiwiki.com/",
+    "tags": [
+      "local-llm",
+      "vram",
+      "gpu",
+      "ai-tools"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

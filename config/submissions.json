@@ -1297,5 +1297,17 @@
       "monsters"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "FreeGenDoc",
+    "url": "https://freegendoc.com/",
+    "tags": [
+      "invoice-generator",
+      "pdf-tools",
+      "resume-builder",
+      "free-tools",
+      "no-signup"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

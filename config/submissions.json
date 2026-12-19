@@ -1140,5 +1140,16 @@
       "daily-challenge"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "Samewordgame",
+    "url": "https://samewordgame.app/",
+    "tags": [
+      "word-game",
+      "word-association",
+      "party-game",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

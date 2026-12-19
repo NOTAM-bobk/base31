@@ -1173,5 +1173,15 @@
       "ai-tools"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "PicRecap",
+    "url": "https://picrecap.com/",
+    "tags": [
+      "photo-slideshow",
+      "recap-video",
+      "video-maker"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

@@ -1107,5 +1107,16 @@
       "talebound"
     ],
     "addedAt": "2026-12-18"
+  },
+  {
+    "name": "Krillion Lab",
+    "url": "https://krillionlab.com/",
+    "tags": [
+      "trivia",
+      "daily-game",
+      "multiplayer",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

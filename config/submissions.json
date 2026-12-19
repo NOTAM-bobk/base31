@@ -1285,5 +1285,17 @@
       "online"
     ],
     "addedAt": "2026-12-19"
+  },
+  {
+    "name": "Gilla VR Guide",
+    "url": "https://gillavr.co/",
+    "tags": [
+      "vr-horror",
+      "meta-quest",
+      "game-guide",
+      "multiplayer",
+      "monsters"
+    ],
+    "addedAt": "2026-12-19"
   }
 ]

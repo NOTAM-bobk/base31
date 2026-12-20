@@ -1355,5 +1355,17 @@
       "bgmi"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "GameDrop AI",
+    "url": "https://ai.gamedropnews.online/",
+    "tags": [
+      "ai-news",
+      "ai-models",
+      "ai-tools",
+      "openai",
+      "india-ai"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

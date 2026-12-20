@@ -1491,5 +1491,16 @@
       "dj"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "Kepigame",
+    "url": "https://kepigame.co/",
+    "tags": [
+      "quiz",
+      "guessing-game",
+      "memory",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

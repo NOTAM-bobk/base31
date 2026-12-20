@@ -1400,5 +1400,16 @@
       "photo-editing"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "New Documentary",
+    "url": "https://newdocumentary.org/",
+    "tags": [
+      "documentaries",
+      "documentary-guide",
+      "official-links",
+      "film-guide"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

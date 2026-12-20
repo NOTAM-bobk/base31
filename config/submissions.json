@@ -1445,5 +1445,16 @@
       "amoled"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "Tenpai.gg",
+    "url": "https://tenpai.gg/",
+    "tags": [
+      "riichi-mahjong",
+      "daily-puzzle",
+      "board-game",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

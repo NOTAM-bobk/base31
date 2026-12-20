@@ -1367,5 +1367,16 @@
       "india-ai"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "TypeWeld",
+    "url": "https://typeweld.com/",
+    "tags": [
+      "image-text-editor",
+      "font-matching",
+      "edit-text-in-image",
+      "photo-editing"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

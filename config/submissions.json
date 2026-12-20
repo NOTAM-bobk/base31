@@ -1411,5 +1411,16 @@
       "film-guide"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "NoteTranscript",
+    "url": "https://notetranscript.com/",
+    "tags": [
+      "youtube-transcript",
+      "video-transcript",
+      "timestamps",
+      "translation"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

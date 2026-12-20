@@ -1331,5 +1331,17 @@
       "networking"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "Temp Mail Agency",
+    "url": "https://temp-mail.agency/",
+    "tags": [
+      "temporary-email",
+      "disposable-email",
+      "privacy",
+      "api",
+      "inbox"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

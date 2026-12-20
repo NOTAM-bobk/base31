@@ -1343,5 +1343,17 @@
       "inbox"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "GameDrop",
+    "url": "https://gamedropnews.online/",
+    "tags": [
+      "gaming-news",
+      "game-leaks",
+      "release-dates",
+      "india-game-prices",
+      "bgmi"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

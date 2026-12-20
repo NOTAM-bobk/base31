@@ -1456,5 +1456,17 @@
       "browser-game"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "Cooking Time Calculator UK",
+    "url": "https://cookingtimecalculator.co.uk/",
+    "tags": [
+      "cooking",
+      "calculator",
+      "meal-planner",
+      "kitchen",
+      "roast"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

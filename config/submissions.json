@@ -1319,5 +1319,17 @@
       "cultural-guides"
     ],
     "addedAt": "2026-12-20"
+  },
+  {
+    "name": "InstantIPCheck",
+    "url": "https://instantipcheck.com/",
+    "tags": [
+      "ip-checker",
+      "dns-leak",
+      "webrtc",
+      "privacy",
+      "networking"
+    ],
+    "addedAt": "2026-12-20"
   }
 ]

@@ -1567,5 +1567,17 @@
       "estate-tax-uk"
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "name": "UtilNest",
+    "url": "https://utilnest.in/",
+    "tags": [
+      "pdf",
+      "image-tools",
+      "calculators",
+      "gst",
+      "privacy"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

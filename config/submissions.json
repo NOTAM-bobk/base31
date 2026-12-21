@@ -1513,5 +1513,16 @@
       "self-discovery"
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "name": "StrategoPlay",
+    "url": "https://strategoplay.com/",
+    "tags": [
+      "stratego",
+      "board-game",
+      "browser-game",
+      "strategy"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

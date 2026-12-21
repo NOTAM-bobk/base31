@@ -1614,5 +1614,17 @@
       "trophies"
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "name": "Cheesecake Factory Menu Guide",
+    "url": "https://www.thecheesecakefactorymenu.us/menu",
+    "tags": [
+      "food",
+      "menu",
+      "restaurants",
+      "happy-hour",
+      "nutrition"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

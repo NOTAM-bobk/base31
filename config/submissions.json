@@ -1545,5 +1545,15 @@
       "activity-books"
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "name": "ImgTextFix",
+    "url": "https://imgtextfix.com/",
+    "tags": [
+      "image-editing",
+      "ai-tools",
+      "photo"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

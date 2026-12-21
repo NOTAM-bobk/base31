@@ -1647,5 +1647,15 @@
       "productivity"
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "name": "Tempboxy",
+    "url": "https://tempboxy.com/",
+    "tags": [
+      "temp-mail",
+      "disposable-email",
+      "mcp"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

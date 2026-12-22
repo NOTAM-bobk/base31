@@ -1745,5 +1745,15 @@
       "media"
     ],
     "addedAt": "2026-12-22"
+  },
+  {
+    "name": "SportsNow",
+    "url": "https://thesportsnow.com/",
+    "tags": [
+      "sports-news",
+      "football-news",
+      "media"
+    ],
+    "addedAt": "2026-12-22"
   }
 ]

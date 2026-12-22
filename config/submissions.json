@@ -1701,5 +1701,17 @@
       "productivity"
     ],
     "addedAt": "2026-12-22"
+  },
+  {
+    "name": "Tokyo Condo Explorer",
+    "url": "https://tokyo-condo-explorer.japandigitalworks.workers.dev/?utm_source=base31&utm_medium=directory&utm_campaign=tokyo_condo",
+    "tags": [
+      "tokyo",
+      "real-estate",
+      "housing-prices",
+      "japan",
+      "open-data"
+    ],
+    "addedAt": "2026-12-22"
   }
 ]

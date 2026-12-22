@@ -1713,5 +1713,17 @@
       "open-data"
     ],
     "addedAt": "2026-12-22"
+  },
+  {
+    "name": "Check Gas Bill Pakistan",
+    "url": "https://checkgasbill.pk/",
+    "tags": [
+      "gas-bill",
+      "pakistan",
+      "sngpl",
+      "ssgc",
+      "utilities"
+    ],
+    "addedAt": "2026-12-22"
   }
 ]

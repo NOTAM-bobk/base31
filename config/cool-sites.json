@@ -346,5 +346,13 @@
     "tags": ["game", "browser", "strategy", "physics", "roguelite", "no-login"],
     "description": "Four original free browser games playable with no sign-up or installation: Warship Workshop (3D warship builder & auto battler), Bridge Stress Test (physics bridge sim), Scarecrow Smasher (move-only arena brawler), and Star Against the Dark (orbital roguelite). No pay-to-win; ad-supported. Submitted by its team.",
     "addedAt": "2026-12-02"
+  },
+  {
+    "name": "PlayFind",
+    "url": "https://findasmallgametoplay.com/",
+    "category": "Games",
+    "tags": ["game", "browser", "casual", "puzzle", "no-login"],
+    "description": "Curated collection of free small browser games you can play right away with no download or sign-up, grouped by mood such as cozy, puzzle, mouse-only, and touch-friendly. Submitted by its operator.",
+    "addedAt": "2026-12-23"
   }
 ]

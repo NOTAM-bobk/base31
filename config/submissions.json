@@ -1821,5 +1821,17 @@
       "finance"
     ],
     "addedAt": "2026-12-23"
+  },
+  {
+    "name": "subtique",
+    "url": "https://subtique.com/",
+    "tags": [
+      "subtitle-converter",
+      "subtitle-translator",
+      "audio-to-text",
+      "srt",
+      "text-to-speech"
+    ],
+    "addedAt": "2026-12-23"
   }
 ]

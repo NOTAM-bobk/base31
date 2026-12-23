@@ -1855,5 +1855,15 @@
       "collection"
     ],
     "addedAt": "2026-12-23"
+  },
+  {
+    "name": "MASH Game",
+    "url": "https://mashgame.online/",
+    "tags": [
+      "mash-game",
+      "fortune-telling",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-23"
   }
 ]

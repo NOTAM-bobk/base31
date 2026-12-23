@@ -1889,5 +1889,17 @@
       "professionals"
     ],
     "addedAt": "2026-12-23"
+  },
+  {
+    "name": "500Toolbox",
+    "url": "https://www.500toolbox.com/",
+    "tags": [
+      "pdf-tools",
+      "calculators",
+      "converters",
+      "games",
+      "mcp-server"
+    ],
+    "addedAt": "2026-12-23"
   }
 ]

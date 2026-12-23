@@ -1843,5 +1843,17 @@
       "ai-pr"
     ],
     "addedAt": "2026-12-23"
+  },
+  {
+    "name": "Card Binder Scanner",
+    "url": "https://cardbinderscanner.com/",
+    "tags": [
+      "pokemon",
+      "trading-cards",
+      "tcg",
+      "ai-scanner",
+      "collection"
+    ],
+    "addedAt": "2026-12-23"
   }
 ]

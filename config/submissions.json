@@ -1969,5 +1969,17 @@
       "community"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "mcpfax",
+    "url": "https://mcpfax.de/",
+    "tags": [
+      "mcp",
+      "fax",
+      "ai-agents",
+      "automation",
+      "n8n"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

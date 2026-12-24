@@ -1981,5 +1981,15 @@
       "n8n"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "Lingsea",
+    "url": "https://lingsea.com/",
+    "tags": [
+      "language-learning",
+      "vocabulary",
+      "polish"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

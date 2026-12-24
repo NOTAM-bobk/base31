@@ -1913,5 +1913,16 @@
       "one-time-purchase"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "Stick Figure Games",
+    "url": "https://stickfiguregames.com/",
+    "tags": [
+      "stickman-games",
+      "fighting",
+      "browser-game",
+      "2-player"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

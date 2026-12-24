@@ -1935,5 +1935,16 @@
       "gif-compressor"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "OBD Code",
+    "url": "https://obdcode.io/",
+    "tags": [
+      "obd2",
+      "check-engine-light",
+      "trouble-codes",
+      "car-repair-cost"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

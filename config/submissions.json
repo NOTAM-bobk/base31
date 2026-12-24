@@ -1901,5 +1901,17 @@
       "mcp-server"
     ],
     "addedAt": "2026-12-23"
+  },
+  {
+    "name": "Bounty Radar",
+    "url": "https://bailinzhou.cv/",
+    "tags": [
+      "github",
+      "bounties",
+      "developer-tools",
+      "indie",
+      "one-time-purchase"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

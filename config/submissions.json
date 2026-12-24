@@ -2015,5 +2015,16 @@
       "ai-image-editing"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "Cat Sudoku Game",
+    "url": "https://catsudokugame.com/",
+    "tags": [
+      "logic-puzzle",
+      "cat-puzzle",
+      "daily-puzzle",
+      "browser-game"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

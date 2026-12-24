@@ -2003,5 +2003,17 @@
       "design"
     ],
     "addedAt": "2026-12-24"
+  },
+  {
+    "name": "Lumadab",
+    "url": "https://lumadab.com/",
+    "tags": [
+      "online-photo-editor",
+      "image-to-layers",
+      "layered-psd-export",
+      "background-removal",
+      "ai-image-editing"
+    ],
+    "addedAt": "2026-12-24"
   }
 ]

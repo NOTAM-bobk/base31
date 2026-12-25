@@ -2170,5 +2170,16 @@
       "draw-history"
     ],
     "addedAt": "2026-12-25"
+  },
+  {
+    "name": "RoomPeek",
+    "url": "https://roompeek.xyz/",
+    "tags": [
+      "kitchen",
+      "espresso",
+      "calculator",
+      "counter-space"
+    ],
+    "addedAt": "2026-12-25"
   }
 ]

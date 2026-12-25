@@ -2274,5 +2274,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-25"
+  },
+  {
+    "name": "Roadle Game",
+    "url": "https://roadlegame.com/",
+    "tags": [
+      "trivia-game",
+      "daily-game",
+      "road-trip-game",
+      "browser-game",
+      "free-online-game"
+    ],
+    "addedAt": "2026-12-25"
   }
 ]

@@ -2262,5 +2262,17 @@
       "biology"
     ],
     "addedAt": "2026-12-25"
+  },
+  {
+    "name": "Skillion Game",
+    "url": "https://skilliongame.com/",
+    "tags": [
+      "trivia",
+      "daily-game",
+      "reverse-trivia",
+      "browser-game",
+      "free-online-game"
+    ],
+    "addedAt": "2026-12-25"
   }
 ]

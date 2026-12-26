@@ -309,5 +309,13 @@
     "url": "https://szj2ys.github.io/lookslate-beginner-routine-checklist/",
     "tags": ["utility", "makeup", "checklist", "offline"],
     "description": "A free browser checklist for a beginner makeup routine, with optional eyeshadow, progress, reset and print. It works offline after download; checks are not saved between visits. Built with AI assistance by Lookslate."
+  },
+  {
+    "addedAt": "2026-12-23",
+    "name": "HealthVietnam",
+    "category": "Utilities",
+    "url": "https://healthvietnam.com",
+    "tags": ["health", "calculators", "mcp", "privacy", "free"],
+    "description": "60 free browser-private clinical calculators (zero server PHI), 52 evidence-based health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, and a zero-auth read-only Remote MCP server (https://healthvietnam.com/mcp). Educational reference only."
   }
 ]

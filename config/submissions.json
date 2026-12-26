@@ -2286,5 +2286,16 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-25"
+  },
+  {
+    "name": "Herdict",
+    "url": "https://herdictgame.org/",
+    "tags": [
+      "daily-game",
+      "guessing-game",
+      "browser-game",
+      "free-online-game"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

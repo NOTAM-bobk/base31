@@ -2427,5 +2427,16 @@
       "ai-comic-drama"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "VidHatch",
+    "url": "https://vidhatch.com/",
+    "tags": [
+      "video-downloader",
+      "browser-extension",
+      "hls",
+      "m3u8"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

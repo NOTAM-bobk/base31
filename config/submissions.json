@@ -2321,5 +2321,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "Aegis Game",
+    "url": "https://aegisgame.org/",
+    "tags": [
+      "3d-game",
+      "flying-game",
+      "combat-game",
+      "browser-game",
+      "free-online-game"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

@@ -2393,5 +2393,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "StencilPad",
+    "url": "https://stencilpad.com/",
+    "tags": [
+      "tattoo-stencil",
+      "stencil-maker",
+      "photo-to-stencil",
+      "line-art",
+      "tattoo-design"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

@@ -2309,5 +2309,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "Daily Red",
+    "url": "https://daily-red.org/",
+    "tags": [
+      "daily-game",
+      "pokemon",
+      "battle-game",
+      "browser-game",
+      "free-online-game"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

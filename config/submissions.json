@@ -2333,5 +2333,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "PlayRetroHub",
+    "url": "https://playretrohub.com/",
+    "tags": [
+      "retro-games",
+      "browser-games",
+      "nes",
+      "snes",
+      "gba"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

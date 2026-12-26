@@ -2438,5 +2438,15 @@
       "m3u8"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "wisho.world",
+    "url": "https://wisho.world/",
+    "tags": [
+      "shopping",
+      "catalog",
+      "mcp"
+    ],
+    "addedAt": "2026-12-26"
   }
 ]

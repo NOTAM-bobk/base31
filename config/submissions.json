@@ -2542,5 +2542,17 @@
       "marketing-visuals"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Nano Banana 3",
+    "url": "https://nanabanana3.com/",
+    "tags": [
+      "ai-image-generator",
+      "ai-photo-editor",
+      "8k-image-generation",
+      "layer-decomposition",
+      "transparent-png"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

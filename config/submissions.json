@@ -2614,5 +2614,17 @@
       "productivity"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Modelfy 3D",
+    "url": "https://modelfy.art/",
+    "tags": [
+      "ai-3d-generator",
+      "image-to-3d",
+      "text-to-3d",
+      "3d-printing",
+      "stl"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

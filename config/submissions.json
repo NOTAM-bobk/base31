@@ -2684,5 +2684,16 @@
       "stats"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "EV Charging Cost",
+    "url": "https://evchargingcost.online/",
+    "tags": [
+      "ev",
+      "charging-cost",
+      "calculator",
+      "electric-vehicle"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

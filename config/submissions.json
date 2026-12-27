@@ -2483,5 +2483,17 @@
       "9-16"
     ],
     "addedAt": "2026-12-26"
+  },
+  {
+    "name": "Muart API",
+    "url": "https://muart.ai/",
+    "tags": [
+      "ai-api",
+      "mcp-server",
+      "image-generation",
+      "video-generation",
+      "developer-tools"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

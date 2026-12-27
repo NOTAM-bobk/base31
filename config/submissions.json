@@ -2638,5 +2638,17 @@
       "multilingual-tts"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "HappyWan",
+    "url": "https://happywanai.art/",
+    "tags": [
+      "ai-video-generator",
+      "text-to-video",
+      "image-to-video",
+      "ai-filmmaking",
+      "wan-ai"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

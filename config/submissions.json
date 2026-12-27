@@ -2590,5 +2590,17 @@
       "short-form-video"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "LyricViz",
+    "url": "https://lyricviz.com/",
+    "tags": [
+      "lyric-video-maker",
+      "music-visualizer",
+      "audio-visualizer",
+      "video-creator",
+      "music-marketing"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

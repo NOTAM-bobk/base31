@@ -2578,5 +2578,17 @@
       "multilingual"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "PoseLoop",
+    "url": "https://poseloop.app/",
+    "tags": [
+      "ai-motion-transfer",
+      "character-animation",
+      "image-to-video",
+      "video-animation",
+      "short-form-video"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

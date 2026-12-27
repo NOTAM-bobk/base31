@@ -2507,5 +2507,16 @@
       "ai-game-art"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Spritemo",
+    "url": "https://spritemo.com/",
+    "tags": [
+      "ai-sprite-generator",
+      "pixel-art",
+      "2d-game-assets",
+      "game-development"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

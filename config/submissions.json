@@ -2566,5 +2566,17 @@
       "icebreaker"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Whisper Web",
+    "url": "https://whisperweb.art/",
+    "tags": [
+      "ai-speech-to-text",
+      "audio-transcription",
+      "subtitle-generator",
+      "srt-vtt-export",
+      "multilingual"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

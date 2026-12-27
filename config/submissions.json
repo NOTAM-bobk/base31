@@ -2602,5 +2602,17 @@
       "music-marketing"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Speech Notes",
+    "url": "https://speechnotes.org/",
+    "tags": [
+      "speech-to-text",
+      "transcription",
+      "dictation",
+      "voice-notes",
+      "productivity"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

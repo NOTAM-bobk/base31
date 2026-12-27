@@ -2650,5 +2650,17 @@
       "wan-ai"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "SAM 3D",
+    "url": "https://sam-3d.com/",
+    "tags": [
+      "ai-3d-generator",
+      "image-to-3d",
+      "3d-modeling",
+      "design",
+      "glb-export"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

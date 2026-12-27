@@ -2626,5 +2626,17 @@
       "stl"
     ],
     "addedAt": "2026-12-27"
+  },
+  {
+    "name": "Eleven AI",
+    "url": "https://elevenai.app/",
+    "tags": [
+      "ai-voice-generator",
+      "text-to-speech",
+      "voice-cloning",
+      "audio",
+      "multilingual-tts"
+    ],
+    "addedAt": "2026-12-27"
   }
 ]

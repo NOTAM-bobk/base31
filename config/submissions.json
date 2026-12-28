@@ -2718,5 +2718,17 @@
       "product-video"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "zone2.fyi",
+    "url": "https://zone2.fyi/",
+    "tags": [
+      "running",
+      "cycling",
+      "triathlon",
+      "training-log",
+      "fitness"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

@@ -2754,5 +2754,17 @@
       "grooming"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "TalkSlice",
+    "url": "https://talkslice.com/",
+    "tags": [
+      "stream-clipper",
+      "twitch-to-tiktok",
+      "video-to-shorts",
+      "podcast-clipper",
+      "ai-video-clipping"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

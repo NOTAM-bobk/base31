@@ -2742,5 +2742,17 @@
       "non-ai"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "Face Dossier",
+    "url": "https://facedossier.com/",
+    "tags": [
+      "face-shape",
+      "attractiveness-test",
+      "hairstyle",
+      "color-analysis",
+      "grooming"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

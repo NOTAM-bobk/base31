@@ -2826,5 +2826,17 @@
       "arcade"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "Qwen3 TTS",
+    "url": "https://qwen3tts.com/",
+    "tags": [
+      "ai-text-to-speech",
+      "voice-cloning",
+      "multilingual-audio",
+      "voice-generator",
+      "ai-voice-studio"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

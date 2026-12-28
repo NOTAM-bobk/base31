@@ -2730,5 +2730,17 @@
       "fitness"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "RevealCut Studio",
+    "url": "https://cutandrevealmosaic.com/",
+    "tags": [
+      "mosaic-maker",
+      "pixel-reveal",
+      "video-maker",
+      "photo-tool",
+      "non-ai"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

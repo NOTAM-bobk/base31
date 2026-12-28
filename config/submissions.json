@@ -2766,5 +2766,17 @@
       "ai-video-clipping"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "Free Online Audio Visualizer by LyricViz",
+    "url": "https://lyricviz.com/audio-visualizer",
+    "tags": [
+      "music-visualizer",
+      "audio-visualizer",
+      "lyric-video-maker",
+      "podcast-video",
+      "mp4-export"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

@@ -2802,5 +2802,17 @@
       "audio-cleanup"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "Fish Voice",
+    "url": "https://fishvoices.com/",
+    "tags": [
+      "ai-text-to-speech",
+      "voice-generator",
+      "voice-cloning",
+      "multilingual-audio",
+      "creator-tools"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

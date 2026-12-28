@@ -2790,5 +2790,17 @@
       "free-online-game"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "Fine Voice",
+    "url": "https://finevoice.org/",
+    "tags": [
+      "ai-voice-studio",
+      "text-to-speech",
+      "voice-cloning",
+      "speech-to-speech",
+      "audio-cleanup"
+    ],
+    "addedAt": "2026-12-28"
   }
 ]

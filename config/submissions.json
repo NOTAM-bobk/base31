@@ -2977,5 +2977,17 @@
       "free"
     ],
     "addedAt": "2026-12-29"
+  },
+  {
+    "name": "PDF Smart Kit",
+    "url": "https://pdfsmartkit.org/",
+    "tags": [
+      "free-pdf-tools",
+      "pdf-tools-online",
+      "merge-pdf",
+      "split-pdf",
+      "compress-pdf"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

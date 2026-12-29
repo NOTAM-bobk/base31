@@ -2860,5 +2860,16 @@
       "games"
     ],
     "addedAt": "2026-12-28"
+  },
+  {
+    "name": "FrameMux",
+    "url": "https://framemux.com/",
+    "tags": [
+      "ai-video-generator",
+      "ai-image-generator",
+      "ai-audio",
+      "text-to-video"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

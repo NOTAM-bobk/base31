@@ -2953,5 +2953,17 @@
       "online"
     ],
     "addedAt": "2026-12-29"
+  },
+  {
+    "name": "PicRefine",
+    "url": "https://picrefine.com/",
+    "tags": [
+      "ai-photo-editor",
+      "image-editing",
+      "photo-retouch",
+      "background-remover",
+      "design-tools"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

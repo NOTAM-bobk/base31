@@ -2989,5 +2989,17 @@
       "compress-pdf"
     ],
     "addedAt": "2026-12-29"
+  },
+  {
+    "name": "Agentivity",
+    "url": "https://www.agentivity.io/",
+    "tags": [
+      "ai-agents",
+      "ai-teams",
+      "automation",
+      "no-code",
+      "ai-workforce"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

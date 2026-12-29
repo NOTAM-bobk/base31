@@ -2894,5 +2894,17 @@
       "anomaly-detection"
     ],
     "addedAt": "2026-12-29"
+  },
+  {
+    "name": "East Asia Insights",
+    "url": "https://eastasiainsights.com/",
+    "tags": [
+      "japan-politics",
+      "parliament",
+      "south-korea",
+      "political-data",
+      "archive"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

@@ -3001,5 +3001,15 @@
       "ai-workforce"
     ],
     "addedAt": "2026-12-29"
+  },
+  {
+    "name": "Dirt Town Wiki",
+    "url": "https://dirt-town.net/",
+    "tags": [
+      "dirt-town",
+      "game-wiki",
+      "mining-simulator"
+    ],
+    "addedAt": "2026-12-29"
   }
 ]

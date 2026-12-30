@@ -3187,5 +3187,15 @@
       "browser-games"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "CognitiveBench",
+    "url": "https://cognitivebench.com/",
+    "tags": [
+      "reaction-time",
+      "cognitive-test",
+      "brain-benchmark"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

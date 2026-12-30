@@ -3045,5 +3045,16 @@
       "free-online-games"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "EarlyWiki",
+    "url": "https://earlywiki.com/",
+    "tags": [
+      "game-guides",
+      "new-games",
+      "game-codes",
+      "gaming-wiki"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

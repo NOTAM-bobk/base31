@@ -3207,5 +3207,15 @@
       "image-generation"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "IBANTool",
+    "url": "https://ibantool.com/",
+    "tags": [
+      "iban-validator",
+      "banking-tools",
+      "finance-utilities"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

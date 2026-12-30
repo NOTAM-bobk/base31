@@ -3217,5 +3217,15 @@
       "finance-utilities"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "Xiaohongshu Downloader",
+    "url": "https://xiaohongshudownloader.com/",
+    "tags": [
+      "video-downloader",
+      "rednote",
+      "media-utility"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

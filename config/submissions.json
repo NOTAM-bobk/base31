@@ -3197,5 +3197,15 @@
       "brain-benchmark"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "AI Portrait Prompts",
+    "url": "https://aiportraitprompts.com/",
+    "tags": [
+      "ai-prompts",
+      "portrait-photography",
+      "image-generation"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

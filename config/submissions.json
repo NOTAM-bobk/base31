@@ -3177,5 +3177,15 @@
       "real-estate"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "Sportillion",
+    "url": "https://sportillion.com/",
+    "tags": [
+      "sports-trivia",
+      "daily-games",
+      "browser-games"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

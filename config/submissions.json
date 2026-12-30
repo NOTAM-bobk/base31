@@ -3111,5 +3111,16 @@
       "authors"
     ],
     "addedAt": "2026-12-30"
+  },
+  {
+    "name": "FinancialStatement.io – statement generator",
+    "url": "https://financialstatement.io/",
+    "tags": [
+      "financial-statements",
+      "balance-sheet",
+      "income-statement",
+      "finance"
+    ],
+    "addedAt": "2026-12-30"
   }
 ]

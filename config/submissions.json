@@ -3346,5 +3346,15 @@
       "marketing"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "Savvy",
+    "url": "https://swipesavvy.info/",
+    "tags": [
+      "facts",
+      "trivia",
+      "curiosity"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

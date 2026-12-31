@@ -3356,5 +3356,17 @@
       "curiosity"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "Lyrics Changer",
+    "url": "https://lyricschanger.org/",
+    "tags": [
+      "lyrics",
+      "music",
+      "ai",
+      "song",
+      "lyric-edit"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

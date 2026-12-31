@@ -3289,5 +3289,17 @@
       "niantic"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "Teleprompter Online",
+    "url": "https://teleprompteronline.app/",
+    "tags": [
+      "teleprompter",
+      "script-reader",
+      "video",
+      "speaking",
+      "productivity"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

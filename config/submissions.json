@@ -3257,5 +3257,15 @@
       "egg-hatching-game"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "BookCharacterSheet",
+    "url": "https://bookcharactersheet.com/",
+    "tags": [
+      "ai-character-sheet",
+      "picture-book-art",
+      "amazon-kdp"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

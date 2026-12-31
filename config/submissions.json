@@ -3313,5 +3313,17 @@
       "productivity"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "Sampler Online",
+    "url": "https://browsersampler.com/",
+    "tags": [
+      "audio-sampler",
+      "beat-pads",
+      "wav-export",
+      "music",
+      "browser-tool"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

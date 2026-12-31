@@ -3277,5 +3277,17 @@
       "ios-app"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "Eventdex",
+    "url": "https://eventdex.net/",
+    "tags": [
+      "pokemon-go",
+      "event-calendar",
+      "community-day",
+      "raids",
+      "niantic"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

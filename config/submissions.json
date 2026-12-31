@@ -3267,5 +3267,15 @@
       "amazon-kdp"
     ],
     "addedAt": "2026-12-31"
+  },
+  {
+    "name": "notehug",
+    "url": "https://notehug.app/",
+    "tags": [
+      "couples-app",
+      "love-notes",
+      "ios-app"
+    ],
+    "addedAt": "2026-12-31"
   }
 ]

@@ -3412,5 +3412,17 @@
       "photo"
     ],
     "addedAt": "2027-01-01"
+  },
+  {
+    "name": "Health or Wealth",
+    "url": "https://www.healthorwealth.org/",
+    "tags": [
+      "calculator",
+      "fire",
+      "overtime",
+      "severance",
+      "taiwan"
+    ],
+    "addedAt": "2027-01-01"
   }
 ]
